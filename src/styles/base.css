@@ -215,6 +215,7 @@ kbd {
 .mast-nav {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   gap: 28px;
   padding: 11px 0;
@@ -223,6 +224,19 @@ kbd {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 600;
+  line-height: 1;
+}
+
+.mast-nav a,
+.mast-search,
+.mast-menu,
+.mast-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  min-height: 0;
+  padding: 0;
 }
 
 .mast-nav a:hover,
@@ -244,6 +258,11 @@ kbd {
   min-height: 44px;
   padding: 0 4px;
   color: inherit;
+}
+
+.mast-theme.theme-toggle {
+  min-height: 0;
+  padding: 0;
 }
 
 .theme-when-dark {
@@ -637,7 +656,8 @@ kbd {
     display: none;
   }
   .mast-search,
-  .mast-theme,
+  .mast-menu,
+  .mast-nav .mast-theme.theme-toggle,
   .sticky-theme {
     min-width: 44px;
     min-height: 44px;
@@ -645,6 +665,8 @@ kbd {
   .mast-menu,
   .bar-burger {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .mast-nav {
     justify-content: space-between;
