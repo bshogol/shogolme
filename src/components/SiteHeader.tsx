@@ -1,19 +1,36 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
-import { pad2, series } from "../lib/content";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router";
+import { pad2, series, totals } from "../lib/content";
+import { GITHUB_URL, RSS_PATH, X_URL } from "../lib/links";
 import { SearchPalette } from "./SearchPalette";
+import { ThemeToggle } from "./ThemeToggle";
 
-/** Fixed 64px bar: transparent at rest, glass once the page scrolls. */
-export function SiteHeader({ fullBleed = false }: { fullBleed?: boolean }) {
-  const [scrolled, setScrolled] = useState(false);
+/** Full double-ruled masthead at rest; a slim sticky bar after it scrolls away. */
+export function SiteHeader() {
+  const [stuck, setStuck] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const mastRef = useRef<HTMLElement>(null);
+  const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const node = mastRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      const onScroll = () => setStuck(window.scrollY > 120);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }
+    const observer = new IntersectionObserver(([entry]) => setStuck(!entry.isIntersecting), {
+      threshold: 0,
+      rootMargin: "-8px 0px 0px 0px",
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -27,66 +44,139 @@ export function SiteHeader({ fullBleed = false }: { fullBleed?: boolean }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
+
   return (
     <>
-      <header className={`bar${scrolled || menuOpen ? " is-solid" : ""}`}>
-        <div className={`bar-in${fullBleed ? " bar-in--wide" : ""}`}>
-          <div className="bar-left">
-            <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-              shogol
-            </Link>
-            {/* One "Series" entry, not one per series: the bar was already
-                crowded at three and the list only grows. */}
-            <nav className="bar-nav" aria-label="Primary">
-              <NavLink to="/" end>
-                Index
-              </NavLink>
-              <NavLink to="/series">Series</NavLink>
-            </nav>
+      <header className="masthead" ref={mastRef}>
+        <div className="mast-wrap">
+          <div className="edition-bar mono">
+            <span>The personal journal · {totals.articles} essays</span>
+            <span>AI · Go · Philosophy · Shelf</span>
           </div>
+          <div className="mast-title-row">
+            <Link className="mast-title" to="/" aria-label="Shogol home">
+              SHOGOL
+            </Link>
+            <p className="mast-sub mono">The Personal Journal &amp; Curated Shelf of Boris Shogol</p>
+          </div>
+          <nav className="mast-nav mono" aria-label="Primary">
+            <NavLink to="/series">Series</NavLink>
+            <NavLink to="/shelf">Shelf</NavLink>
+            <NavLink to="/about">About</NavLink>
+            <button type="button" className="mast-search" onClick={() => setSearchOpen(true)}>
+              Search
+            </button>
+            <ThemeToggle className="mast-theme" />
+            <button
+              type="button"
+              className="mast-menu"
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              aria-controls="site-drawer"
+              onClick={() => setMenuOpen(true)}
+            >
+              Menu
+            </button>
+          </nav>
+        </div>
+      </header>
 
-          <div className="bar-right">
-            <button className="search-trigger" onClick={() => setSearchOpen(true)}>
+      <div className={`sticky-bar${stuck || menuOpen ? " is-on" : ""}`} aria-hidden={stuck || menuOpen ? undefined : true}>
+        <div className="sticky-bar-in">
+          <Link className="sticky-brand" to="/">
+            SHOGOL
+          </Link>
+          <nav className="sticky-nav mono" aria-label="Sticky">
+            <NavLink to="/series">Series</NavLink>
+            <NavLink to="/shelf">Shelf</NavLink>
+            <NavLink to="/about">About</NavLink>
+          </nav>
+          <div className="sticky-actions">
+            <ThemeToggle className="sticky-theme" />
+            <button
+              type="button"
+              className="search-trigger"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search"
+            >
               <SearchIcon />
               <span className="search-trigger-label">Search</span>
               <kbd className="mono">⌘K</kbd>
             </button>
             <button
+              type="button"
               className="icon-btn bar-burger"
               aria-label="Menu"
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
+              aria-controls="site-drawer"
+              onClick={() => setMenuOpen(true)}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+                <path d="M4 8h16M4 16h16" />
               </svg>
             </button>
           </div>
         </div>
+      </div>
 
-        {menuOpen && (
-          <div className="bar-drawer">
-            <Link to="/" onClick={() => setMenuOpen(false)}>
-              Index
-            </Link>
-            <Link to="/series" onClick={() => setMenuOpen(false)}>
-              All series
-            </Link>
-            {/* The drawer scrolls, so it can afford the full list the bar can't. */}
-            {series.map((s) => (
-              <Link
-                key={s.slug}
-                className="bar-drawer-sub"
-                to={`/series/${s.slug}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="mono">{pad2(s.order)}</span>
-                {s.title}
-              </Link>
-            ))}
+      {menuOpen && (
+        <div className="drawer-scrim" onClick={() => setMenuOpen(false)} role="presentation">
+          <div
+            id="site-drawer"
+            className="site-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="site-drawer-head">
+              <p className="mast-title mast-title--sm">SHOGOL</p>
+              <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            </div>
+            <nav className="site-drawer-nav" aria-label="Pages">
+              <Link to="/">Cover</Link>
+              <Link to="/series">Series</Link>
+              <Link to="/shelf">Shelf</Link>
+              <Link to="/about">About</Link>
+            </nav>
+            <p className="mono site-drawer-kicker">The three series</p>
+            <nav className="site-drawer-series" aria-label="Series">
+              {series.map((item) => (
+                <Link key={item.slug} to={`/series/${item.slug}`}>
+                  <span className="mono">{pad2(item.order)}</span>
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
+            <ThemeToggle className="drawer-theme" />
+            <div className="site-drawer-follow mono">
+              <a href={X_URL} rel="noreferrer">
+                X
+              </a>
+              <a href={GITHUB_URL} rel="noreferrer">
+                GitHub
+              </a>
+              <a href={RSS_PATH}>RSS</a>
+            </div>
           </div>
-        )}
-      </header>
+        </div>
+      )}
 
       <SearchPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>

@@ -1,13 +1,14 @@
 import { Link } from "react-router";
 import { formatDate, series, totals } from "../lib/content";
+import { GITHUB_HANDLE, GITHUB_URL, RSS_PATH, X_HANDLE, X_URL } from "../lib/links";
 
 export function SiteFooter() {
   return (
     <footer className="foot">
       <div className="foot-in">
         <div className="foot-brand">
-          <p className="foot-name">shogol</p>
-          <p className="foot-tag">Long-form series on AI, Go, and philosophy.</p>
+          <p className="foot-name">SHOGOL</p>
+          <p className="foot-tag">Long-form series on AI, Go, and philosophy by Boris Shogol.</p>
         </div>
 
         <nav className="foot-links" aria-label="Series">
@@ -21,8 +22,20 @@ export function SiteFooter() {
 
         <nav className="foot-links" aria-label="Site">
           <p className="mono foot-head">Site</p>
-          <Link to="/">Full index</Link>
-          <Link to="/series">All series</Link>
+          <Link to="/series">Full index</Link>
+          <Link to="/shelf">Shelf</Link>
+          <Link to="/about">About</Link>
+        </nav>
+
+        <nav className="foot-links" aria-label="Follow">
+          <p className="mono foot-head">Follow</p>
+          <a href={X_URL} rel="noreferrer">
+            X {X_HANDLE}
+          </a>
+          <a href={GITHUB_URL} rel="noreferrer">
+            GitHub {GITHUB_HANDLE}
+          </a>
+          <a href={RSS_PATH}>RSS</a>
         </nav>
       </div>
 

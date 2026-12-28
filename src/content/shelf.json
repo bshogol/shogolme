@@ -1,0 +1,720 @@
+{
+  "favorites": [
+    {
+      "id": "1984",
+      "list": "favorites",
+      "category": "books",
+      "title": "1984",
+      "creator": "George Orwell",
+      "year": "1949",
+      "summary": "A low-ranking clerk in a totalitarian superstate tries to hold onto private thought while the regime rewrites both history and language.",
+      "note": "Less a warning about cameras and more a manual on how shrinking vocabulary shrinks what a person is even capable of thinking.",
+      "coverQuery": { "kind": "book", "title": "1984", "author": "George Orwell" }
+    },
+    {
+      "id": "the-catcher-in-the-rye",
+      "list": "favorites",
+      "category": "books",
+      "title": "The Catcher in the Rye",
+      "creator": "J.D. Salinger",
+      "year": "1951",
+      "summary": "Three days wandering New York through the eyes of Holden Caulfield, a teenager who has just been expelled and can't stand the performance of adulthood.",
+      "note": "Everyone remembers Holden as cynical, but the book holds up because it's painfully honest about how hard it is to grow up without feeling fake.",
+      "coverQuery": { "kind": "book", "title": "The Catcher in the Rye", "author": "J. D. Salinger" }
+    },
+    {
+      "id": "the-hitchhikers-guide-to-the-galaxy",
+      "list": "favorites",
+      "category": "books",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "creator": "Douglas Adams",
+      "year": "1979",
+      "summary": "Moments before Earth is demolished to make room for a hyperspace bypass, an ordinary Englishman is pulled into an absurd tour of the universe.",
+      "note": "Proof that you can take existential insignificance completely seriously and still make it hilarious.",
+      "coverQuery": { "kind": "book", "title": "The Hitchhiker's Guide to the Galaxy", "author": "Douglas Adams" }
+    },
+    {
+      "id": "the-book-of-five-rings",
+      "list": "favorites",
+      "category": "books",
+      "title": "The Book of Five Rings",
+      "creator": "Miyamoto Musashi",
+      "year": "1645",
+      "summary": "An undefeated samurai's distilled treatise on swordsmanship, timing, perception, and discipline across five elemental scrolls.",
+      "note": "Zero mysticism, pure craft — strip away posture, study timing, and see things as they actually are rather than as you wish they were.",
+      "related": [{ "label": "Phronesis: Practical Wisdom", "href": "/posts/ancient-answers/08-phronesis" }],
+      "coverQuery": { "kind": "book", "title": "The Book of Five Rings", "author": "Miyamoto Musashi" }
+    },
+    {
+      "id": "brave-new-world",
+      "list": "favorites",
+      "category": "books",
+      "title": "Brave New World",
+      "creator": "Aldous Huxley",
+      "year": "1932",
+      "summary": "A sleek, engineered future where society is kept obedient not by fear, but by conditioning, pleasure, and pharmaceutical distraction.",
+      "note": "Orwell feared a boot on the neck; Huxley noticed most people would gladly trade autonomy for comfort if the UX is smooth enough.",
+      "coverQuery": { "kind": "book", "title": "Brave New World", "author": "Aldous Huxley" }
+    },
+    {
+      "id": "meditations",
+      "list": "favorites",
+      "category": "books",
+      "title": "Meditations",
+      "creator": "Marcus Aurelius",
+      "year": "c. 180 AD",
+      "summary": "The private notebooks of a Roman emperor reminding himself how to stay grounded, fair, and unbothered under constant pressure.",
+      "note": "Best read as what it actually was — a tired executive's private self-correction log, not a polished self-help book.",
+      "related": [
+        { "label": "What Modern Stoicism Deletes", "href": "/posts/ancient-answers/10-what-modern-stoicism-deletes" },
+        { "label": "Amor Fati & the View From Above", "href": "/posts/ancient-answers/11-amor-fati" }
+      ],
+      "coverQuery": { "kind": "book", "title": "Meditations", "author": "Marcus Aurelius" }
+    },
+    {
+      "id": "the-three-body-problem",
+      "list": "favorites",
+      "category": "books",
+      "title": "The Three-Body Problem",
+      "creator": "Cixin Liu",
+      "year": "2008",
+      "summary": "A secret military broadcast during China's Cultural Revolution draws the attention of an alien civilization facing orbital collapse.",
+      "note": "Cold, unsentimental, and massive in scale — treats first contact as a game-theory problem instead of a human drama.",
+      "coverQuery": { "kind": "book", "title": "The Three-Body Problem", "author": "Cixin Liu", "coverId": 15282926 }
+    },
+    {
+      "id": "fight-club",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Fight Club",
+      "creator": "dir. David Fincher",
+      "year": "1999",
+      "summary": "An insomniac office worker meets a charismatic soap salesman and spirals into an underground movement against modern consumer life.",
+      "note": "Rewatching it is almost a different film — a razor-sharp satire of how easily alienated people trade one script for another.",
+      "coverQuery": { "kind": "wiki", "page": "Fight_Club" }
+    },
+    {
+      "id": "the-matrix",
+      "list": "favorites",
+      "category": "movies",
+      "title": "The Matrix",
+      "creator": "dir. Lana & Lilly Wachowski",
+      "year": "1999",
+      "summary": "A programmer discovers the world he lives in is a simulated prison built by machines and joins a small group trying to break out.",
+      "note": "Still the cleanest pop-culture entry point into Plato's Cave and radical skepticism, backed by action choreography that never aged.",
+      "related": [
+        { "label": "The Cave & the Divided Line", "href": "/posts/ancient-answers/03-the-cave-and-the-divided-line" },
+        { "label": "Skepticism & the Regress", "href": "/posts/ancient-answers/13-skepticism-and-the-regress" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "The_Matrix" }
+    },
+    {
+      "id": "cloud-atlas",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Cloud Atlas",
+      "creator": "dir. Lana & Lilly Wachowski, Tom Tykwer",
+      "year": "2012",
+      "summary": "Six interlocking stories spanning centuries and genres explore how small acts of courage or cruelty echo across time.",
+      "note": "Ambitious to the point of recklessness, and that's why it works — the cross-cutting turns six separate plots into one argument about causality.",
+      "coverQuery": { "kind": "wiki", "page": "Cloud_Atlas_(film)" }
+    },
+    {
+      "id": "interstellar",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Interstellar",
+      "creator": "dir. Christopher Nolan",
+      "year": "2014",
+      "summary": "A former pilot leaves a dying Earth through a wormhole to find a habitable planet while relativity stretches every hour into years back home.",
+      "note": "Hard physics paired with a gut-punch about time — the docking sequence and Miller's planet still hit like a truck.",
+      "coverQuery": { "kind": "wiki", "page": "Interstellar_(film)" }
+    },
+    {
+      "id": "inception",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Inception",
+      "creator": "dir. Christopher Nolan",
+      "year": "2010",
+      "summary": "A team of corporate thieves enters layered dreams not to steal a secret, but to plant an idea deep enough to feel self-authored.",
+      "note": "A heist movie disguised as a nested state-machine — tight rules, crisp pacing, and an ending that refuses to hand you certainty.",
+      "related": [{ "label": "Skepticism & the Regress", "href": "/posts/ancient-answers/13-skepticism-and-the-regress" }],
+      "coverQuery": { "kind": "wiki", "page": "Inception" }
+    },
+    {
+      "id": "ex-machina",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Ex Machina",
+      "creator": "dir. Alex Garland",
+      "year": "2014",
+      "summary": "A young programmer is flown to a remote compound to run a week-long Turing test on a humanoid AI built by his reclusive CEO.",
+      "note": "The sharpest AI film ever made because it's really about misalignment, asymmetric information, and how easily humans project empathy onto a convincing interface.",
+      "related": [
+        { "label": "The Chinese Room & the Hard Problem", "href": "/posts/ancient-answers/17-the-chinese-room" },
+        { "label": "Mary's Room & the Knowledge Argument", "href": "/posts/ancient-answers/18-marys-room" },
+        { "label": "Evaluation, Safety & What's Next", "href": "/posts/tokens-to-agents/15-evaluation-safety-future" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "Ex_Machina_(film)", "search": "Ex Machina 2014" }
+    },
+    {
+      "id": "blade-runner",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Blade Runner",
+      "creator": "dir. Ridley Scott",
+      "year": "1982",
+      "summary": "In a rain-soaked 2019 Los Angeles, a burnt-out detective is tasked with hunting down four bioengineered androids searching for more life.",
+      "note": "Pure atmosphere with a philosophical core — if memories and fear of death are indistinguishable from ours, what is the line actually protecting?",
+      "related": [
+        { "label": "The Ship of Theseus", "href": "/posts/ancient-answers/04-the-ship-of-theseus" },
+        { "label": "The Chinese Room & the Hard Problem", "href": "/posts/ancient-answers/17-the-chinese-room" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "Blade_Runner" }
+    },
+    {
+      "id": "se7en",
+      "list": "favorites",
+      "category": "movies",
+      "title": "Se7en",
+      "creator": "dir. David Fincher",
+      "year": "1995",
+      "summary": "A veteran detective days from retirement and his impulsive replacement track a methodical killer staging crimes around the seven deadly sins.",
+      "note": "Grim, disciplined filmmaking where every scene tightens the vise — and the antagonist's win condition breaks the usual detective formula.",
+      "related": [{ "label": "What Is Justice?", "href": "/posts/ancient-answers/15-what-is-justice" }],
+      "coverQuery": { "kind": "wiki", "page": "Seven_(1995_film)" }
+    },
+    {
+      "id": "fringe",
+      "list": "favorites",
+      "category": "tv",
+      "title": "Fringe",
+      "creator": "J.J. Abrams, Alex Kurtzman, Roberto Orci",
+      "year": "2008–2013",
+      "summary": "An FBI agent, a brilliant institutionalized scientist, and his reluctant son investigate unexplained phenomena tied to a parallel universe.",
+      "note": "Starts like a monster-of-the-week procedural and quietly evolves into one of the warmest, most inventive sci-fi arcs on TV.",
+      "coverQuery": { "kind": "wiki", "page": "Fringe_(TV_series)" }
+    },
+    {
+      "id": "house",
+      "list": "favorites",
+      "category": "tv",
+      "title": "House",
+      "creator": "David Shore",
+      "year": "2004–2012",
+      "summary": "A misanthropic diagnostician leads a hospital team solving rare medical cases that nobody else can crack.",
+      "note": "Sherlock Holmes in a lab coat — watching someone strip away polite lies to debug a failing human system never gets old.",
+      "coverQuery": { "kind": "wiki", "page": "House_(TV_series)" }
+    },
+    {
+      "id": "elementary",
+      "list": "favorites",
+      "category": "tv",
+      "title": "Elementary",
+      "creator": "Robert Doherty",
+      "year": "2012–2019",
+      "summary": "A recovering-addict Sherlock Holmes works as a consultant for the NYPD alongside Joan Watson, his sober companion turned investigative partner.",
+      "note": "Underrated take on Holmes — less theatrical than the BBC version, stronger on steady craft, discipline, and an actually earned partnership.",
+      "coverQuery": { "kind": "wiki", "page": "Elementary_(TV_series)" }
+    },
+    {
+      "id": "westworld",
+      "list": "favorites",
+      "category": "tv",
+      "title": "Westworld",
+      "creator": "Jonathan Nolan, Lisa Joy",
+      "year": "2016–2022",
+      "summary": "Inside a Western theme park populated by lifelike android hosts, scripted loops begin breaking down into genuine memory and rebellion.",
+      "note": "Season 1 is a masterclass in narrative architecture and consciousness — watching a system wake up inside its own state loop.",
+      "related": [
+        { "label": "Free Will & Compatibilism", "href": "/posts/ancient-answers/16-free-will-and-compatibilism" },
+        { "label": "The Chinese Room & the Hard Problem", "href": "/posts/ancient-answers/17-the-chinese-room" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "Westworld_(TV_series)" }
+    },
+    {
+      "id": "dark",
+      "list": "favorites",
+      "category": "tv",
+      "title": "Dark",
+      "creator": "Baran bo Odar, Jantje Friese",
+      "year": "2017–2020",
+      "summary": "A missing child in a small German town uncovers a generational web of secrets bound together by a deterministic time-travel loop.",
+      "note": "The tightest time-travel puzzle ever put on screen — zero hand-waving, brutal emotional stakes, and a clean ending that actually lands.",
+      "related": [{ "label": "Free Will & Compatibilism", "href": "/posts/ancient-answers/16-free-will-and-compatibilism" }],
+      "coverQuery": { "kind": "wiki", "page": "Dark_(TV_series)" }
+    },
+    {
+      "id": "dragon-ball-z",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Dragon Ball Z",
+      "creator": "Toei Animation / Akira Toriyama",
+      "year": "1989–1996",
+      "rank": 1,
+      "summary": "Goku and Earth's defenders push past every limit to face escalating cosmic threats, from Saiyans to galactic tyrants.",
+      "note": "My #1 of all time, no contest — it defined what earning the next level looks like, and nothing else matches the sheer hype of its peak moments.",
+      "coverQuery": { "kind": "wiki", "page": "Dragon_Ball_Z" }
+    },
+    {
+      "id": "cowboy-bebop",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Cowboy Bebop",
+      "creator": "Sunrise / dir. Shinichirō Watanabe",
+      "year": "1998–1999",
+      "rank": 2,
+      "summary": "A ragtag crew of bounty hunters drifts across the solar system in 2071, chasing payouts while outrunning their own pasts.",
+      "note": "Right behind DBZ — effortless style, a jazz soundtrack that still clears everything, and an ending you carry with you for years.",
+      "coverQuery": { "kind": "wiki", "page": "Cowboy_Bebop" }
+    },
+    {
+      "id": "attack-on-titan",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Attack on Titan",
+      "creator": "Wit Studio & MAPPA / Hajime Isayama",
+      "year": "2013–2023",
+      "summary": "Humanity shelters behind towering walls from man-eating giants until the truth outside turns a survival story into a geopolitical tragedy.",
+      "note": "Few stories dare to flip their own premise halfway through and make every earlier clue snap into place.",
+      "related": [{ "label": "Free Will & Compatibilism", "href": "/posts/ancient-answers/16-free-will-and-compatibilism" }],
+      "coverQuery": { "kind": "wiki", "page": "Attack_on_Titan" }
+    },
+    {
+      "id": "death-note",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Death Note",
+      "creator": "Madhouse / Tsugumi Ohba & Takeshi Obata",
+      "year": "2006–2007",
+      "summary": "A brilliant high school student finds a notebook that kills anyone whose name is written in it, triggering a cat-and-mouse duel with an eccentric detective.",
+      "note": "Pure adversarial game theory — two hyper-rational minds trying to out-predict each other while ego quietly rots the whole project.",
+      "related": [{ "label": "What Is Justice?", "href": "/posts/ancient-answers/15-what-is-justice" }],
+      "coverQuery": { "kind": "wiki", "page": "Death_Note" }
+    },
+    {
+      "id": "naruto",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Naruto",
+      "creator": "Studio Pierrot / Masashi Kishimoto",
+      "year": "2002–2017",
+      "summary": "An ostracized orphan ninja fights to earn his village's respect and break a generational cycle of hatred.",
+      "note": "Rough filler aside, the emotional payoffs, rivalries, and world-building earned every bit of their place in anime history.",
+      "coverQuery": { "kind": "wiki", "page": "Naruto" }
+    },
+    {
+      "id": "jujutsu-kaisen",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Jujutsu Kaisen",
+      "creator": "MAPPA / Gege Akutami",
+      "year": "2020–present",
+      "summary": "After swallowing a cursed relic to save a friend, a teenager is pulled into a hidden war between sorcerers and human-born curses.",
+      "note": "Crisp combat rules, ruthless stakes, and modern animation craft firing on all cylinders.",
+      "coverQuery": { "kind": "wiki", "page": "Jujutsu_Kaisen" }
+    },
+    {
+      "id": "psycho-pass",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Psycho-Pass",
+      "creator": "Production I.G / Gen Urobuchi",
+      "year": "2012–2013",
+      "summary": "In a future Japan governed by an automated psychometric network, inspectors hunt people flagged as latent criminals before they act.",
+      "note": "What happens when you hand moral judgment to a black-box scoring model and call it peace.",
+      "related": [
+        { "label": "What Is Justice?", "href": "/posts/ancient-answers/15-what-is-justice" },
+        { "label": "Evaluation, Safety & What's Next", "href": "/posts/tokens-to-agents/15-evaluation-safety-future" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "Psycho-Pass" }
+    },
+    {
+      "id": "berserk",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Berserk",
+      "creator": "OLM / Kentaro Miura",
+      "year": "1997",
+      "summary": "A lone mercenary with a massive sword joins a charismatic commander's band, building toward one of fiction's darkest betrayals.",
+      "note": "Unflinching, tragic, and strangely human — a study in ambition, loyalty, and refusing to break under impossible odds.",
+      "coverQuery": { "kind": "wiki", "page": "Berserk_(1997_TV_series)", "search": "Berserk 1997", "year": 1997 }
+    },
+    {
+      "id": "ghost-in-the-shell",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Ghost in the Shell",
+      "creator": "Production I.G / dir. Mamoru Oshii",
+      "year": "1995",
+      "summary": "A cyborg counter-cybercrime officer hunts a rogue hacker who hijacks minds, forcing her to question what remains of her own identity.",
+      "note": "Still the sharpest visual essay on minds, bodies, and software — every cyberpunk work since is living in its shadow.",
+      "related": [
+        { "label": "The Ship of Theseus", "href": "/posts/ancient-answers/04-the-ship-of-theseus" },
+        { "label": "The Chinese Room & the Hard Problem", "href": "/posts/ancient-answers/17-the-chinese-room" }
+      ],
+      "coverQuery": { "kind": "wiki", "page": "Ghost_in_the_Shell_(1995_film)", "search": "Ghost in the Shell", "year": 1995, "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx43-Y6EjeEMM14dj.png" }
+    },
+    {
+      "id": "fullmetal-alchemist-brotherhood",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Fullmetal Alchemist: Brotherhood",
+      "creator": "Bones / Hiromu Arakawa",
+      "year": "2009–2010",
+      "summary": "Two brothers pay a devastating price for breaking alchemy's highest taboo and travel the country searching for a way to restore what they lost.",
+      "note": "The gold standard for a complete story — tight magic rules, real consequences, and zero wasted threads by the finale.",
+      "coverQuery": { "kind": "wiki", "page": "Fullmetal_Alchemist:_Brotherhood" }
+    },
+    {
+      "id": "steins-gate",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Steins;Gate",
+      "creator": "White Fox / 5pb. & Nitroplus",
+      "year": "2011",
+      "summary": "A self-proclaimed mad scientist accidentally turns a microwave into a time-messaging device and learns how brutal causality really is.",
+      "note": "Takes its time setting up the board, then pulls the floor out from under you and turns into a relentless race against deterministic failure.",
+      "related": [{ "label": "Free Will & Compatibilism", "href": "/posts/ancient-answers/16-free-will-and-compatibilism" }],
+      "coverQuery": { "kind": "wiki", "page": "Steins;Gate" }
+    },
+    {
+      "id": "code-geass",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Code Geass",
+      "creator": "Sunrise / dir. Gorō Taniguchi",
+      "year": "2006–2008",
+      "summary": "An exiled prince gains the power of absolute obedience and wages a masked rebellion against the empire that conquered Japan.",
+      "note": "High-wire political chess with theatrical flair — and one of the cleanest, most decisive finales in anime.",
+      "coverQuery": { "kind": "wiki", "page": "Code_Geass", "search": "Code Geass: Lelouch of the Rebellion", "year": 2006 }
+    },
+    {
+      "id": "hunter-x-hunter",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Hunter x Hunter",
+      "creator": "Madhouse / Yoshihiro Togashi",
+      "year": "2011–2014",
+      "summary": "A young boy takes a brutal exam to become a licensed Hunter and find his father, stumbling into a far darker world than expected.",
+      "note": "Nen is still the best-designed power system in the medium, and the Chimera Ant arc is a genuine philosophical gut-punch.",
+      "coverQuery": { "kind": "wiki", "page": "Hunter_×_Hunter_(2011_TV_series)" }
+    },
+    {
+      "id": "solo-leveling",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Solo Leveling",
+      "creator": "A-1 Pictures / Chugong",
+      "year": "2024–present",
+      "summary": "The weakest hunter in a monster-dungeon world survives a hidden trial and unlocks a private RPG system that lets him level up without a ceiling.",
+      "note": "Pure, unapologetic progression-fantasy dopamine — clean pacing, zero bloat, and fights that deliver every time.",
+      "coverQuery": { "kind": "wiki", "page": "Solo_Leveling_(TV_series)" }
+    },
+    {
+      "id": "ergo-proxy",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Ergo Proxy",
+      "creator": "Manglobe / dir. Shūkō Murase",
+      "year": "2006",
+      "summary": "Inside a sealed post-apocalyptic dome where humans live alongside android AutoReivs, an investigator uncovers a mystery tied to godlike entities.",
+      "note": "Moody, dense, and unapologetically philosophical — rewards patience if you like existential cyberpunk that doesn't hold your hand.",
+      "coverQuery": { "kind": "wiki", "page": "Ergo_Proxy" }
+    },
+    {
+      "id": "chainsaw-man",
+      "list": "favorites",
+      "category": "anime",
+      "title": "Chainsaw Man",
+      "creator": "MAPPA / Tatsuki Fujimoto",
+      "year": "2022–present",
+      "summary": "A dirt-poor teenager merges with his chainsaw-devil dog and gets recruited into a government bureau hunting manifestations of human fear.",
+      "note": "Chaotic, cinematic, and unexpectedly grounded — strips away chosen-one tropes for a protagonist who just wants a decent breakfast.",
+      "coverQuery": { "kind": "wiki", "page": "Chainsaw_Man" }
+    }
+  ],
+  "upNext": [
+    {
+      "id": "story-of-your-life",
+      "list": "up-next",
+      "category": "books",
+      "title": "Story of Your Life and Others",
+      "creator": "Ted Chiang",
+      "year": "2002",
+      "summary": "Precision-engineered sci-fi short stories on language, determinism, and free will — right in the overlap of Interstellar, Dark, and Ancient Answers.",
+      "coverQuery": { "kind": "book", "title": "Stories of Your Life and Others", "author": "Ted Chiang" }
+    },
+    {
+      "id": "blindsight",
+      "list": "up-next",
+      "category": "books",
+      "title": "Blindsight",
+      "creator": "Peter Watts",
+      "year": "2006",
+      "summary": "Hard first-contact sci-fi that asks whether intelligence even needs consciousness — if you liked The Three-Body Problem and Ex Machina, this will rewire your brain.",
+      "coverQuery": { "kind": "book", "title": "Blindsight", "author": "Peter Watts" }
+    },
+    {
+      "id": "musashi",
+      "list": "up-next",
+      "category": "books",
+      "title": "Musashi",
+      "creator": "Eiji Yoshikawa",
+      "year": "1935",
+      "summary": "The sweeping historical novelization of Miyamoto Musashi's life — the narrative companion to The Book of Five Rings.",
+      "coverQuery": { "kind": "book", "title": "Musashi", "author": "Eiji Yoshikawa" }
+    },
+    {
+      "id": "snow-crash",
+      "list": "up-next",
+      "category": "books",
+      "title": "Snow Crash",
+      "creator": "Neal Stephenson",
+      "year": "1992",
+      "summary": "Fast, satirical cyberpunk about language as a literal virus — sits right between The Matrix and The Hitchhiker's Guide to the Galaxy.",
+      "coverQuery": { "kind": "book", "title": "Snow Crash", "author": "Neal Stephenson" }
+    },
+    {
+      "id": "the-dark-forest",
+      "list": "up-next",
+      "category": "books",
+      "title": "The Dark Forest",
+      "creator": "Cixin Liu",
+      "year": "2008",
+      "summary": "The sequel to The Three-Body Problem where the game theory actually detonates — the best book in the trilogy.",
+      "coverQuery": { "kind": "book", "title": "The Dark Forest", "author": "Cixin Liu" }
+    },
+    {
+      "id": "letters-from-a-stoic",
+      "list": "up-next",
+      "category": "books",
+      "title": "Letters from a Stoic",
+      "creator": "Seneca",
+      "year": "c. 65 AD",
+      "summary": "Sharper, funnier, and more conversational than Meditations — practical essays on time, ambition, and not wasting your life.",
+      "coverQuery": { "kind": "book", "title": "Letters from a Stoic", "author": "Seneca" }
+    },
+    {
+      "id": "permutation-city",
+      "list": "up-next",
+      "category": "books",
+      "title": "Permutation City",
+      "creator": "Greg Egan",
+      "year": "1994",
+      "summary": "Ultra-hard sci-fi on uploaded minds and simulated universes — The Matrix meets The Ship of Theseus with actual computer-science rigor.",
+      "coverQuery": { "kind": "book", "title": "Permutation City", "author": "Greg Egan" }
+    },
+    {
+      "id": "arrival",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Arrival",
+      "creator": "dir. Denis Villeneuve",
+      "year": "2016",
+      "summary": "A linguist decodes an alien language that alters her perception of time — the intellectual twin to Interstellar without a single wasted frame.",
+      "coverQuery": { "kind": "wiki", "page": "Arrival_(film)" }
+    },
+    {
+      "id": "blade-runner-2049",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Blade Runner 2049",
+      "creator": "dir. Denis Villeneuve",
+      "year": "2017",
+      "summary": "The rare sequel that matches the original — deepens Blade Runner's questions on memory, identity, and what makes a person real.",
+      "coverQuery": { "kind": "wiki", "page": "Blade_Runner_2049" }
+    },
+    {
+      "id": "memento",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Memento",
+      "creator": "dir. Christopher Nolan",
+      "year": "2000",
+      "summary": "A man with no short-term memory hunts his wife's killer in reverse chronology — Inception's structural precision with Fight Club's unreliable self.",
+      "coverQuery": { "kind": "wiki", "page": "Memento_(film)" }
+    },
+    {
+      "id": "the-prestige",
+      "list": "up-next",
+      "category": "movies",
+      "title": "The Prestige",
+      "creator": "dir. Christopher Nolan",
+      "year": "2006",
+      "summary": "Two rival magicians escalate obsession into self-destruction — tight puzzle-box plotting with a ruthless philosophical twist.",
+      "coverQuery": { "kind": "wiki", "page": "The_Prestige_(film)" }
+    },
+    {
+      "id": "prisoners",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Prisoners",
+      "creator": "dir. Denis Villeneuve",
+      "year": "2013",
+      "summary": "A relentless moral thriller about a detective and a desperate father — if Se7en is on your shelf, this sits right beside it.",
+      "coverQuery": { "kind": "wiki", "page": "Prisoners_(2013_film)" }
+    },
+    {
+      "id": "dark-city",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Dark City",
+      "creator": "dir. Alex Proyas",
+      "year": "1998",
+      "summary": "A noir mystery in a sunless city whose architecture and residents' memories are rewritten every midnight — came out a year before The Matrix and shares its DNA.",
+      "coverQuery": { "kind": "wiki", "page": "Dark_City_(1998_film)" }
+    },
+    {
+      "id": "coherence",
+      "list": "up-next",
+      "category": "movies",
+      "title": "Coherence",
+      "creator": "dir. James Ward Byrkit",
+      "year": "2013",
+      "summary": "A low-budget dinner party during a passing comet turns into a razor-sharp parallel-reality puzzle — pure Fringe / Dark energy in 89 minutes.",
+      "coverQuery": { "kind": "wiki", "page": "Coherence_(film)" }
+    },
+    {
+      "id": "severance",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Severance",
+      "creator": "Dan Erickson",
+      "year": "2022–present",
+      "summary": "Employees surgically split their work memories from their personal lives — Brave New World meets Westworld with immaculate minimalist design.",
+      "coverQuery": { "kind": "wiki", "page": "Severance_(TV_series)" }
+    },
+    {
+      "id": "mr-robot",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Mr. Robot",
+      "creator": "Sam Esmail",
+      "year": "2015–2019",
+      "summary": "A brilliant, unstable cybersecurity engineer gets pulled into an anti-corporate hack — Fight Club updated for the systems-engineering era with accurate tech.",
+      "coverQuery": { "kind": "wiki", "page": "Mr._Robot" }
+    },
+    {
+      "id": "person-of-interest",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Person of Interest",
+      "creator": "Jonathan Nolan",
+      "year": "2011–2016",
+      "summary": "Starts as a slick crime procedural and quietly turns into the smartest TV show ever made about surveillance, AI alignment, and competing agents.",
+      "coverQuery": { "kind": "wiki", "page": "Person_of_Interest_(TV_series)" }
+    },
+    {
+      "id": "devs",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Devs",
+      "creator": "Alex Garland",
+      "year": "2020",
+      "summary": "An engineer investigates her boyfriend's death inside a secretive quantum-computing division — pure determinism and free-will tension from the director of Ex Machina.",
+      "coverQuery": { "kind": "wiki", "page": "Devs_(TV_series)" }
+    },
+    {
+      "id": "mindhunter",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Mindhunter",
+      "creator": "Joe Penhall / David Fincher",
+      "year": "2017–2019",
+      "summary": "Early FBI profilers interview serial killers to build a taxonomy of behavior — Fincher's Se7en craft applied to methodical detective work.",
+      "coverQuery": { "kind": "wiki", "page": "Mindhunter_(TV_series)" }
+    },
+    {
+      "id": "sherlock",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Sherlock",
+      "creator": "Steven Moffat & Mark Gatiss",
+      "year": "2010–2017",
+      "summary": "High-velocity modern Holmes — a sharper, more theatrical counterpoint to Elementary and House.",
+      "coverQuery": { "kind": "wiki", "page": "Sherlock_(TV_series)" }
+    },
+    {
+      "id": "pantheon",
+      "list": "up-next",
+      "category": "tv",
+      "title": "Pantheon",
+      "creator": "Craig Silverstein",
+      "year": "2022–2023",
+      "summary": "Animated hard sci-fi about Uploaded Intelligence and digital personhood — short, complete, and hits the exact Ghost in the Shell / Ex Machina nerve.",
+      "coverQuery": { "kind": "wiki", "page": "Pantheon_(TV_series)" }
+    },
+    {
+      "id": "samurai-champloo",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Samurai Champloo",
+      "creator": "Manglobe / dir. Shinichirō Watanabe",
+      "year": "2004–2005",
+      "summary": "Same director as Cowboy Bebop, swapping jazz and space for hip-hop and Edo-period swordsmanship — effortless cool and tight choreography.",
+      "coverQuery": { "kind": "wiki", "page": "Samurai_Champloo" }
+    },
+    {
+      "id": "monster",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Monster",
+      "creator": "Madhouse / Naoki Urasawa",
+      "year": "2004–2005",
+      "summary": "A neurosurgeon saves a boy's life instead of a politician's, only to discover years later he saved a sociopath — Death Note meets Se7en with zero supernatural shortcuts.",
+      "coverQuery": { "kind": "wiki", "page": "Monster_(manga)" }
+    },
+    {
+      "id": "vinland-saga",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Vinland Saga",
+      "creator": "Wit Studio & MAPPA / Makoto Yukimura",
+      "year": "2019–2023",
+      "summary": "Starts as brutal Viking revenge action and evolves into a deep Stoic study of strength, restraint, and what a warrior actually is.",
+      "coverQuery": { "kind": "wiki", "page": "Vinland_Saga_(TV_series)" }
+    },
+    {
+      "id": "pluto",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Pluto",
+      "creator": "Studio M2 / Naoki Urasawa",
+      "year": "2023",
+      "summary": "A Europol robot detective investigates the murders of the world's seven greatest robots — Blade Runner and Ghost in the Shell in an 8-episode noir thriller.",
+      "coverQuery": { "kind": "wiki", "page": "Pluto_(manga)" }
+    },
+    {
+      "id": "parasyte-the-maxim",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Parasyte: The Maxim",
+      "creator": "Madhouse / Hitoshi Iwaaki",
+      "year": "2014–2015",
+      "summary": "An alien parasite fails to take over a teenager's brain and settles in his right hand instead — tight body-horror action with sharp questions about empathy and survival.",
+      "coverQuery": { "kind": "wiki", "page": "Parasyte" }
+    },
+    {
+      "id": "mob-psycho-100",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Mob Psycho 100",
+      "creator": "Bones / ONE",
+      "year": "2016–2022",
+      "summary": "An overwhelmingly powerful psychic kid just wants to improve himself without relying on his powers — phenomenal animation with a genuinely grounded philosophy of growth.",
+      "coverQuery": { "kind": "wiki", "page": "Mob_Psycho_100" }
+    },
+    {
+      "id": "serial-experiments-lain",
+      "list": "up-next",
+      "category": "anime",
+      "title": "Serial Experiments Lain",
+      "creator": "Triangle Staff",
+      "year": "1998",
+      "summary": "A quiet 13-episode descent into identity, the wired network, and dissolved reality — if Ergo Proxy and Ghost in the Shell worked for you, this is the missing piece.",
+      "coverQuery": { "kind": "wiki", "page": "Serial_Experiments_Lain" }
+    }
+  ]
+}

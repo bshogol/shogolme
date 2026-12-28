@@ -8,3 +8,4 @@ dist
 dist-ssr
 tsconfig.tsbuildinfo
 src/content/generated
+public/og

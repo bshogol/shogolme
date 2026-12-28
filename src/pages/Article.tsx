@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Link, useLocation, useParams } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArticleBody } from "../components/ArticleBody";
+import { AuthorBox } from "../components/AuthorBox";
+import { BackToTop } from "../components/BackToTop";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import {
@@ -10,6 +12,7 @@ import {
   getArticle,
   loadArticle,
   neighbours,
+  nextSeries,
   pad2,
   partsOf,
   relatedInOtherSeries,
@@ -17,7 +20,8 @@ import {
   seriesPath,
 } from "../lib/content";
 import type { Article as ArticleData, ArticleMeta, Heading } from "../lib/content";
-import { usePageMeta } from "../lib/meta";
+import { articleOgPath, usePageMeta } from "../lib/meta";
+import { rememberArticle } from "../lib/reading";
 import { useActiveHeading } from "../lib/useActiveHeading";
 import { NotFound } from "./NotFound";
 
@@ -48,15 +52,14 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
   const series = seriesBySlug(meta.series);
   const parts = partsOf(meta.series);
   const { prev, next } = neighbours(meta);
+  const following = nextSeries(meta.series);
+  const followingFirst = following ? partsOf(following.slug)[0] : undefined;
   const active = useActiveHeading(meta.headings, Boolean(body));
   const related = relatedInOtherSeries(meta);
-  const [railOpen, setRailOpen] = useState(false);
-  const drawer = useMatchMedia("(max-width: 960px)");
-  const railRef = useRef<HTMLElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const outlineRef = useRef<HTMLDetailsElement>(null);
+  const [contentsOpen, setContentsOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
+  const navigate = useNavigate();
 
   usePageMeta({
     title: `${meta.title} — ${series?.title ?? "Shogol"}`,
@@ -65,21 +68,14 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
     path: articlePath(meta),
     type: "article",
     published: meta.date,
+    image: articleOgPath(meta.series, meta.file),
+    imageAlt: `${meta.title} — ${series?.title ?? "Shogol"}`,
   });
 
   useEffect(() => {
-    if (!railOpen) return;
-    railRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setRailOpen(false);
-      toggleRef.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [railOpen]);
+    rememberArticle(meta);
+  }, [meta]);
 
-  // The heading is not in the document until the article chunk arrives.
   useEffect(() => {
     if (!body || !hash) return;
     const id = decodeHash(hash);
@@ -133,69 +129,57 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
     return () => observer.disconnect();
   }, [next]);
 
-  const closeRail = () => {
-    setRailOpen(false);
-    toggleRef.current?.focus();
-  };
-
   return (
     <div className="wiki">
       <div className="read-progress" ref={progressRef} aria-hidden="true" />
-      <SiteHeader fullBleed />
+      <SiteHeader />
 
       <div className="wiki-frame">
-        <aside
-          id="series-rail"
-          ref={railRef}
-          tabIndex={-1}
-          className={`wiki-rail${railOpen ? " is-open" : ""}`}
-          aria-label="Series contents"
-          inert={drawer && !railOpen ? true : undefined}
-        >
-          <div className="rail-in">
-            <Link className="rail-series" to={seriesPath(meta.series)}>
-              <span className="mono rail-tag">{series?.tag}</span>
-              <span className="rail-series-title">{series?.title}</span>
-              <span className="mono rail-count">{parts.length} parts</span>
-            </Link>
-            <nav className="rail-list">
-              {parts.map((part) => (
-                <Link
-                  key={part.key}
-                  to={articlePath(part)}
-                  className={`rail-row${part.key === meta.key ? " is-current" : ""}`}
-                  aria-current={part.key === meta.key ? "page" : undefined}
-                  onClick={() => setRailOpen(false)}
-                >
-                  <span className="mono rail-num">{pad2(part.part)}</span>
-                  <span className="rail-row-title">{part.title}</span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </aside>
-
-        {railOpen && <div className="rail-scrim" onClick={closeRail} role="presentation" />}
-
         <main className="wiki-main" id="content">
           <div className="wiki-col">
-            <div className="art-crumbs mono">
-              <Link to="/">Index</Link>
-              <span aria-hidden="true">/</span>
+            <nav className="art-crumbs" aria-label="Breadcrumb">
               <Link to={seriesPath(meta.series)}>{series?.title}</Link>
-              <span aria-hidden="true">/</span>
-              <span>Part {pad2(meta.part)}</span>
-              <button
-                ref={toggleRef}
-                type="button"
-                className="rail-toggle"
-                aria-expanded={railOpen}
-                aria-controls="series-rail"
-                onClick={() => setRailOpen((open) => !open)}
-              >
-                Contents
-              </button>
-            </div>
+              <span aria-hidden="true">·</span>
+              <span>
+                Part {meta.part} of {parts.length}
+              </span>
+            </nav>
+
+            <details
+              className="contents-bar"
+              open={contentsOpen}
+              onToggle={(event) => setContentsOpen((event.target as HTMLDetailsElement).open)}
+            >
+              <summary className="mono">
+                Contents · Part {meta.part} of {parts.length}
+              </summary>
+              <div className="contents-bar-body">
+                <label className="series-switch">
+                  <span className="mono">All parts in this series</span>
+                  <select
+                    value={articlePath(meta)}
+                    onChange={(event) => navigate(event.target.value)}
+                  >
+                    {parts.map((part) => (
+                      <option key={part.key} value={articlePath(part)}>
+                        {pad2(part.part)} · {part.title}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <nav aria-label="On this page">
+                  {meta.headings.map((heading: Heading) => (
+                    <a
+                      key={heading.id}
+                      href={`#${heading.id}`}
+                      className={`outline-row lvl-${heading.level}${heading.id === active ? " is-active" : ""}`}
+                    >
+                      {heading.text}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </details>
 
             <header className="art-head">
               <h1>{meta.title}</h1>
@@ -213,24 +197,6 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
               </div>
             </header>
 
-            <details className="page-outline" ref={outlineRef}>
-              <summary className="mono">On this page</summary>
-              <nav aria-label="On this page">
-                {meta.headings.map((heading: Heading) => (
-                  <a
-                    key={heading.id}
-                    href={`#${heading.id}`}
-                    className={`outline-row lvl-${heading.level}${heading.id === active ? " is-active" : ""}`}
-                    onClick={() => {
-                      if (outlineRef.current) outlineRef.current.open = false;
-                    }}
-                  >
-                    {heading.text}
-                  </a>
-                ))}
-              </nav>
-            </details>
-
             {body ? <ArticleBody html={body.html} /> : <ArticleSkeleton />}
 
             <nav className="art-pn" aria-label="Series navigation">
@@ -247,9 +213,14 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
                   <span className="mono pn-k">Part {pad2(next.part)} →</span>
                   <span className="pn-title">{next.title}</span>
                 </Link>
+              ) : following && followingFirst ? (
+                <Link to={articlePath(followingFirst)} className="pn-card pn-card--next">
+                  <span className="mono pn-k">Next series →</span>
+                  <span className="pn-title">{following.title}</span>
+                </Link>
               ) : (
                 <Link to={seriesPath(meta.series)} className="pn-card pn-card--next">
-                  <span className="mono pn-k">End of series</span>
+                  <span className="mono pn-k">Series</span>
                   <span className="pn-title">Back to {series?.title}</span>
                 </Link>
               )}
@@ -270,6 +241,8 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
                 </div>
               </section>
             )}
+
+            <AuthorBox title={meta.title} path={articlePath(meta)} />
           </div>
 
           <SiteFooter />
@@ -277,6 +250,19 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
 
         <aside className="wiki-outline" aria-label="On this page">
           <div className="outline-in">
+            <label className="series-switch series-switch--rail">
+              <span className="mono outline-head">All parts in this series</span>
+              <select
+                value={articlePath(meta)}
+                onChange={(event) => navigate(event.target.value)}
+              >
+                {parts.map((part) => (
+                  <option key={part.key} value={articlePath(part)}>
+                    {pad2(part.part)} · {part.title}
+                  </option>
+                ))}
+              </select>
+            </label>
             <p className="mono outline-head">On this page</p>
             <nav>
               {meta.headings.map((heading: Heading) => (
@@ -292,6 +278,7 @@ function ArticleView({ meta, body }: { meta: ArticleMeta; body?: ArticleData }) 
           </div>
         </aside>
       </div>
+      <BackToTop />
     </div>
   );
 }
@@ -303,18 +290,6 @@ function ArticleSkeleton() {
         <div key={index} className="skeleton" style={{ width: `${width}%` }} />
       ))}
     </div>
-  );
-}
-
-function useMatchMedia(query: string): boolean {
-  return useSyncExternalStore(
-    (onStoreChange) => {
-      const media = window.matchMedia(query);
-      media.addEventListener("change", onStoreChange);
-      return () => media.removeEventListener("change", onStoreChange);
-    },
-    () => window.matchMedia(query).matches,
-    () => false,
   );
 }
 

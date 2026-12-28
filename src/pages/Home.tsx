@@ -1,22 +1,27 @@
-import { lazy, Suspense, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import { SearchIcon, SiteHeader } from "../components/SiteHeader";
+import { SearchIcon } from "../components/SiteHeader";
 import { SeriesDirectory } from "../components/SeriesDirectory";
 import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "../components/SiteHeader";
 import { onComboKeyDown } from "../lib/combo";
-import { articlePath, articles, formatDate, pad2, series, totals } from "../lib/content";
+import { articlePath, articles, articlesByKey, pad2, partsOf, series, totals } from "../lib/content";
 import { DEFAULT_TITLE, SITE_DESCRIPTION, usePageMeta } from "../lib/meta";
+import { readHistory } from "../lib/reading";
 import { search } from "../lib/search";
 
-const HeroField = lazy(() => import("../components/HeroField"));
+const START_HERE = [
+  { key: "tokens-to-agents/01-the-big-picture", kicker: "AI" },
+  { key: "advanced-go-patterns/01-functional-options", kicker: "Go" },
+  { key: "ancient-answers/17-the-chinese-room", kicker: "Philosophy" },
+] as const;
 
 export function Home() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const hits = useMemo(() => search(query, 10), [query]);
   const newest = articles[0];
-  const live = useHeroMotion();
-  const dark = useDark();
+  const [history, setHistory] = useState<ReturnType<typeof readHistory>>(null);
   const searching = query.trim().length > 0;
   const listId = "home-search-list";
   const activeId = searching && hits[active] ? `home-search-opt-${active}` : undefined;
@@ -27,24 +32,104 @@ export function Home() {
     path: "/",
   });
 
+  useEffect(() => {
+    setHistory(readHistory());
+  }, []);
+
+  const continueArticle = history ? articlesByKey.get(history.key) : undefined;
+  const reading = continueArticle ?? newest;
+  const readingLabel = continueArticle ? "Continue reading" : "Latest";
+
   return (
     <div className="home-shell">
-      <div className="hero-bg" aria-hidden="true">
-        {live && (
-          <Suspense fallback={null}>
-            <HeroField dark={dark} />
-          </Suspense>
-        )}
-      </div>
       <SiteHeader />
       <main className="home" id="content">
-        <section className="hero">
-          <p className="eyebrow mono">
-            <span className="eyebrow-dot" aria-hidden="true" />
-            shogol.me
-          </p>
-          <h1 className="hero-title hero-title--plain">Long-form series on AI, Go, and philosophy.</h1>
+        {newest && (
+          <section className="cover" aria-labelledby="cover-title">
+            <div className="cover-ambient" aria-hidden="true" />
+            <article className="cover-feature">
+              <p className="cover-label mono">
+                Cover essay · {newest.seriesTitle}, part {newest.part}
+              </p>
+              <h1 id="cover-title">{newest.title}</h1>
+              <p className="cover-deck">{newest.dek}</p>
+              <p className="byline mono">
+                By Boris Shogol · {totals.articles} long-form articles across AI, Go &amp; philosophy
+              </p>
+              <div className="cover-actions">
+                <Link className="btn-ink mono" to={articlePath(newest)}>
+                  Read latest essay →
+                </Link>
+                <Link className="btn-accent mono" to="/shelf">
+                  Open the shelf
+                </Link>
+              </div>
+            </article>
 
+            <aside className="cover-rail" aria-label="The three series">
+              <p className="rail-head mono">The three series</p>
+              {series.map((item) => {
+                const parts = partsOf(item.slug);
+                const first = parts[0];
+                return (
+                  <div className="rail-item" key={item.slug}>
+                    <p className="rail-item-meta mono">
+                      <span>
+                        {pad2(item.order)} · {item.tag}
+                      </span>
+                      <span>
+                        {parts.length} {parts.length === 1 ? "part" : "parts"}
+                      </span>
+                    </p>
+                    <h2>
+                      <Link to={`/series/${item.slug}`}>{item.title}</Link>
+                    </h2>
+                    <p>{item.blurb}</p>
+                    {first && (
+                      <Link className="mono rail-start" to={articlePath(first)}>
+                        Start part 1 →
+                      </Link>
+                    )}
+                  </div>
+                );
+              })}
+            </aside>
+          </section>
+        )}
+
+        {reading && (
+          <Link to={articlePath(reading)} className="continue-link">
+            <span className="mono continue-kicker">{readingLabel}</span>
+            <span className="continue-body">
+              <span className="continue-title">{reading.title}</span>
+              <span className="mono continue-meta">
+                {reading.seriesTitle} · Part {pad2(reading.part)} · {reading.readMinutes} min
+              </span>
+            </span>
+          </Link>
+        )}
+
+        <section className="start-here" aria-labelledby="start-here-heading">
+          <div className="sec-banner">
+            <h2 id="start-here-heading">Start here</h2>
+            <span className="mono sec-banner-meta">Three essays, one from each series</span>
+          </div>
+          <div className="start-grid">
+            {START_HERE.map((item) => {
+              const article = articlesByKey.get(item.key);
+              if (!article) return null;
+              return (
+                <Link key={item.key} to={articlePath(article)} className="start-card">
+                  <span className="mono start-kicker">{item.kicker}</span>
+                  <span className="start-title">{article.title}</span>
+                  <span className="start-dek">{article.dek}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="reading" aria-label="Search and series">
           <div className="hero-search">
             <SearchIcon />
             <input
@@ -63,7 +148,6 @@ export function Home() {
                   (index) => {
                     const hit = hits[index];
                     if (hit) {
-                      // Navigation is the link itself when clicked. Enter follows the active option.
                       const node = document.getElementById(`home-search-opt-${index}`);
                       if (node instanceof HTMLAnchorElement) node.click();
                     }
@@ -94,7 +178,7 @@ export function Home() {
             {searching ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : ""}
           </p>
 
-          {searching ? (
+          {searching && (
             <div id={listId} className="hero-results" role="listbox" aria-label="Search results">
               {hits.length ? (
                 hits.map((hit, index) => (
@@ -119,33 +203,6 @@ export function Home() {
                 <p className="hit-empty">No article matches “{query}”.</p>
               )}
             </div>
-          ) : (
-            <ul className="hero-stats mono">
-              <li>
-                <b>{totals.articles}</b> articles
-              </li>
-              <li>
-                <b>{totals.series}</b> series
-              </li>
-              <li>
-                <b>{totals.words.toLocaleString()}</b> words
-              </li>
-              <li>Updated {formatDate(totals.updated)}</li>
-            </ul>
-          )}
-        </section>
-
-        <section className="reading" aria-label="Reading">
-          {newest && (
-            <Link to={articlePath(newest)} className="continue-link">
-              <span className="mono continue-kicker">Continue</span>
-              <span className="continue-body">
-                <span className="continue-title">{newest.title}</span>
-                <span className="mono continue-meta">
-                  {newest.seriesTitle} · Part {pad2(newest.part)} · {newest.readMinutes} min
-                </span>
-              </span>
-            </Link>
           )}
 
           <div className="section-bar">
@@ -154,80 +211,10 @@ export function Home() {
               All series
             </Link>
           </div>
-          {/* Capped at six parts each: the home page stays scannable as series grow. */}
           <SeriesDirectory series={series} preview={6} />
         </section>
       </main>
       <SiteFooter />
     </div>
   );
-}
-
-/** Decorative WebGL after idle. Reduced motion, save-data, and the server
- *  snapshot stay on the static wash so prerender and constrained clients
- *  never start a canvas. */
-function useHeroMotion(): boolean {
-  const reduceMotion = useSyncExternalStore(subscribeMotion, prefersReducedMotion, () => true);
-  const saveData = useSyncExternalStore(subscribeConnection, prefersSaveData, () => false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    if (reduceMotion || saveData) return;
-    const win = window as Window & {
-      requestIdleCallback?: (callback: IdleRequestCallback, options?: { timeout: number }) => number;
-      cancelIdleCallback?: (handle: number) => void;
-    };
-    if (win.requestIdleCallback) {
-      const id = win.requestIdleCallback(() => setReady(true), { timeout: 1200 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(() => setReady(true), 1);
-    return () => window.clearTimeout(id);
-  }, [reduceMotion, saveData]);
-
-  return !reduceMotion && !saveData && ready;
-}
-
-function useDark(): boolean {
-  return useSyncExternalStore(subscribeTheme, readDark, () => false);
-}
-
-function subscribeTheme(onStoreChange: () => void) {
-  const observer = new MutationObserver(onStoreChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-
-function readDark() {
-  return document.documentElement.getAttribute("data-theme") === "dark";
-}
-
-function subscribeMotion(onStoreChange: () => void) {
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", onStoreChange);
-  return () => media.removeEventListener("change", onStoreChange);
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function subscribeConnection(onStoreChange: () => void) {
-  const connection = navigatorConnection();
-  connection?.addEventListener?.("change", onStoreChange);
-  return () => connection?.removeEventListener?.("change", onStoreChange);
-}
-
-function prefersSaveData() {
-  return Boolean(navigatorConnection()?.saveData);
-}
-
-type NetworkInformation = {
-  saveData?: boolean;
-  addEventListener?: (type: string, callback: () => void) => void;
-  removeEventListener?: (type: string, callback: () => void) => void;
-};
-
-function navigatorConnection(): NetworkInformation | undefined {
-  return (navigator as Navigator & { connection?: NetworkInformation }).connection;
 }

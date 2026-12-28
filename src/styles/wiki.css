@@ -31,28 +31,22 @@
 
 .wiki-frame {
   display: grid;
-  grid-template-columns: var(--rail) minmax(0, 1fr) var(--outline);
-  /* flex-start would shrink-wrap the columns and strand the sticky children. */
+  grid-template-columns: minmax(0, 1fr) var(--outline);
   align-items: stretch;
-  padding-top: var(--header-h);
+  max-width: calc(var(--container) + var(--outline));
+  margin: 0 auto;
 }
 
-.wiki-rail,
 .wiki-outline {
   position: sticky;
-  /* inset-block before top: the shorthand resets both edges and silently
-     kills the offset if it comes second. */
   inset-block: auto;
-  top: var(--header-h);
-  height: calc(100dvh - var(--header-h));
+  top: var(--sticky-h);
+  height: calc(100dvh - var(--sticky-h));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--d-border) transparent;
-}
-
-.wiki-rail {
-  border-right: 1px solid var(--d-border);
+  min-width: 16rem;
 }
 
 .rail-in {
@@ -133,34 +127,76 @@
 .wiki-col {
   max-width: var(--col);
   margin: 0 auto;
-  padding: 48px 48px 0;
+  padding: 36px 48px 0;
 }
 
 .art-crumbs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--d-ink-subtle);
-}
-
-.art-crumbs a:hover {
-  color: var(--d-ink-strong);
-}
-
-.rail-toggle {
-  display: none;
-  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--d-ink-muted);
-  border: 1px solid var(--d-border);
-  border-radius: 9999px;
-  padding: 5px 12px;
+}
+
+.art-crumbs a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contents-bar {
+  display: none;
+  margin: 18px 0 0;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-2);
+}
+
+.contents-bar summary {
+  min-height: 44px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.contents-bar-body {
+  padding: 0 14px 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.series-switch {
+  display: grid;
+  gap: 6px;
+}
+
+.series-switch span,
+.series-switch--rail .outline-head {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--d-ink-subtle);
+}
+
+.series-switch select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: 12px;
+}
+
+.series-switch--rail {
+  margin-bottom: 18px;
 }
 
 .art-head {
@@ -168,17 +204,20 @@
 }
 
 .art-head h1 {
-  font-size: clamp(2.15rem, 4vw, 2.75rem);
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4vw, 2.85rem);
+  font-weight: 400;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--d-ink-strong);
 }
 
 .art-lede {
   max-width: var(--prose);
   margin-top: 14px;
-  font-size: 18px;
-  line-height: 1.6;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.55;
   color: var(--d-ink-muted);
 }
 
@@ -235,7 +274,9 @@
 }
 
 .prose h2 {
+  font-family: var(--font-serif);
   font-size: 1.85rem;
+  font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.02em;
   margin: 2.4em 0 0.65em;
@@ -420,9 +461,9 @@
   margin: 32px 0;
   padding: 24px;
   border: 1px solid var(--d-border);
-  border-radius: 12px;
   background: var(--d-muted);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .diagram svg {
@@ -434,12 +475,61 @@
 
 .diagram figcaption {
   margin-top: 14px;
-  text-align: center;
-  font-family: var(--font-mono);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--d-ink-muted);
+}
+
+.diagram-expand {
+  display: none;
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
   font-size: 11px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--d-ink-subtle);
+}
+
+.diagram-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(18, 17, 16, 0.88);
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 24px;
+}
+
+.diagram-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: #f7f3eb;
+  border: 1px solid #f7f3eb;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.diagram-lightbox-stage {
+  width: min(1100px, 100%);
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  background: var(--d-muted);
+  color: var(--d-ink);
+  padding: 16px;
+}
+
+.diagram-lightbox-stage svg {
+  width: 100%;
+  height: auto;
 }
 
 .dgm-box {
@@ -503,6 +593,20 @@
 
 .diagram svg text {
   font-family: var(--font-sans);
+}
+
+.diagram svg text:not([class]) {
+  fill: var(--d-ink-strong);
+}
+
+[data-theme="dark"] .dgm-box,
+[data-theme="dark"] .dgm-line {
+  stroke: #d4cdc0;
+}
+
+[data-theme="dark"] .dgm-muted,
+[data-theme="dark"] .dgm-label {
+  fill: #d4cdc0;
 }
 
 /* Armed by the component before paint, released on intersection — the server
@@ -681,99 +785,92 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 80;
+  z-index: 55;
   width: 100%;
   height: 2px;
-  background: var(--d-ink-strong);
+  background: var(--blue);
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
 }
 
-.page-outline {
-  display: none;
-  margin: 28px 0 0;
-  border-top: 1px solid var(--d-border);
+body:has(.sticky-bar.is-on) .read-progress {
+  top: var(--sticky-h);
 }
 
-.page-outline summary {
-  min-height: 44px;
-  padding: 12px 16px;
-  cursor: pointer;
+.author-box {
+  margin: 48px 0 72px;
+  padding: 24px 0 0;
+  border-top: 2.5px solid var(--ink);
+}
+
+.author-kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.author-name {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  margin: 6px 0 8px;
+}
+
+.author-copy {
+  max-width: 46ch;
+  color: var(--d-ink-muted);
+  margin-bottom: 16px;
+}
+
+.author-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.author-link {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--d-ink-muted);
-}
-
-.page-outline nav {
-  display: flex;
-  flex-direction: column;
-  padding: 0 16px 12px;
+  color: var(--blue);
 }
 
 /* ---- responsive -------------------------------------------------------- */
 
-@media (max-width: 1280px) {
+@media (max-width: 1100px) {
   .wiki-frame {
-    grid-template-columns: var(--rail) minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
   .wiki-outline {
     display: none;
   }
-  .page-outline {
+  .contents-bar {
     display: block;
+  }
+  .wiki-col {
+    padding: 28px 20px 0;
   }
 }
 
-@media (max-width: 960px) {
-  .wiki-frame {
-    grid-template-columns: 1fr;
+@media (max-width: 720px) {
+  .diagram svg {
+    min-width: 680px;
   }
-  .wiki-rail {
-    position: fixed;
-    inset-block: var(--header-h) 0;
-    left: 0;
-    z-index: 45;
-    width: min(320px, 86vw);
-    height: auto;
-    background: var(--d-surface);
-    transform: translateX(-100%);
-    visibility: hidden;
-    pointer-events: none;
-    transition: transform var(--dur-base) var(--ease-beat);
+  .diagram-expand {
+    display: inline-flex;
+    align-items: center;
   }
-  .wiki-rail.is-open {
-    transform: none;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .rail-scrim {
-    position: fixed;
-    inset: var(--header-h) 0 0 0;
-    z-index: 44;
-    background: var(--scrim);
-  }
-  .rail-toggle {
-    display: inline-block;
-  }
-  .wiki-col {
-    padding: 32px 20px 0;
+  .diagram figcaption {
+    font-size: 15px;
   }
 }
 
 @media (max-width: 640px) {
   .art-head h1 {
     font-size: 2rem;
-  }
-  /* The series name wraps the crumb row onto three lines and the drawer names
-     it anyway. */
-  .art-crumbs a:nth-of-type(2),
-  .art-crumbs span[aria-hidden="true"]:nth-of-type(2) {
-    display: none;
-  }
-  .art-crumbs {
-    white-space: nowrap;
   }
   .art-pn,
   .art-related-grid {

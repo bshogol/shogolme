@@ -8,7 +8,7 @@
       name="description"
       content="Long-form series on AI, Go, and philosophy by Boris Shogol."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f7f3eb" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -16,17 +16,27 @@
     <link rel="preload" href="/fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      /* Theme before paint. The OS decides — there is no stored preference. */
+      /* Theme before paint. A stored choice wins; otherwise the OS decides. */
       (function () {
         try {
+          var stored = null;
+          try {
+            stored = localStorage.getItem("shogol-theme");
+          } catch (e) {}
           var theme =
-            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
           var root = document.documentElement;
           root.setAttribute("data-theme", theme);
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#121110" : "#f7f3eb");
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "light");
         }
