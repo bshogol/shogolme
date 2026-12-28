@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>One Character, Every World — Shogol</title>
+<meta name="description" content="Thirty-three browser games, one fighter, and the architecture that keeps the character intact across worlds." />
+</head>
+<body>
+
+<article class="article">
+  <div class="post-meta"><span class="date">DEC 28, 2026</span><span><b>PART 01 / 01</b></span><span>8 MIN READ</span><span>OVERVIEW</span></div>
+  <h1 class="post-title">One Character, Every World</h1>
+  <p class="post-dek">Thirty-three browser games, one fighter, and the architecture that keeps the character intact across worlds.</p>
+
+  <div class="prose">
+    <p>Most browser-game sites are a shelf of strangers. You open a tab, invent a name, play for twelve minutes, close the tab, and the person you were in that game is gone. The next game starts from zero. The site can have fifty titles and still feel like fifty first sessions.</p>
+
+    <p>Supz.games is built against that. The landing line is the whole design: <strong>one character, every world.</strong> You make a fighter once. Face, colors, scarf, a 5×5 mark you draw yourself. Then you take that fighter into every game on the platform. Same person. Different camera, different palette, different rules. The live beta is at <a href="https://beta.supz.games/">beta.supz.games</a> — free, in the browser, no install. The page currently labels itself Internal Beta, version 0.7.0. You can still create a guest character and play.</p>
+
+    <figure class="shot">
+      <img src="/posts/supz-games/supz-home.png" alt="Supz.games landing page: One character, every world, Internal Beta, 33 games playable now, and a pixel fighter named Nova in a Riftshot scene" width="1280" height="800" />
+      <figcaption>The landing page on the live beta. After a guest character exists, the main button reads Continue. The Riftshot scene is drawn by the same character pipeline the games use.</figcaption>
+    </figure>
+
+    <h2>Thirty-three games, one lobby</h2>
+
+    <p>The public count is <strong>33 playable games</strong>. The catalog inside the project is a little wider — some entries exist that the playable-worlds list deliberately leaves out — but the number the landing page stands behind is 33. That is the number to use.</p>
+
+    <p>A few of the titles, so the range is concrete rather than a slogan:</p>
+    <ul>
+      <li><strong>Riftshot</strong> — ranged rooftop duels.</li>
+      <li><strong>Claimline</strong> — territory capture.</li>
+      <li><strong>Surgeway</strong> — a neon auto-runner with four courses and a daily remix.</li>
+      <li><strong>Tracewright</strong> — a grid puzzle.</li>
+      <li><strong>Riftdelve</strong> — a top-down action RPG.</li>
+      <li><strong>Bootcrag</strong> — a kick-climb platformer.</li>
+      <li><strong>Lantern Pier</strong> — a cozy fishing game.</li>
+      <li><strong>Floorfire</strong> — a rhythm game.</li>
+      <li><strong>Warcoil</strong> — snake crossed with an auto-battler.</li>
+    </ul>
+
+    <p>The Play lobby is where those titles actually live. Search. Shelves for Action, Arcade, Cozy, Platformer, Puzzle, Rhythm, and Strategy. Daily runs, leaderboards, contracts, a character hub. The guest session is visible and honest: the lobby tells you the character is unbound, and Settings is where you can link an email if you want the same fighter on another device.</p>
+
+    <figure class="shot">
+      <img src="/posts/supz-games/supz-lobby.png" alt="Supz.games Play lobby featuring Riftshot, a guest character named Wanderer, search, and genre shelves" width="1280" height="800" />
+      <figcaption>The Play lobby. Riftshot is featured; Lantern Pier, Floorfire, and Riftdelve sit in the rail. Genre shelves and daily runs sit under the search field. The guest banner is the default state until an email is linked.</figcaption>
+    </figure>
+
+    <h2>The character is the save file</h2>
+
+    <p>Character creation has five steps: Look, Mark, Attributes, Loadout, and Name. You distribute 30 points across POW, AGI, VIT, MND, TEC, and CMD. That spread is not flavor text. Each game redraws the same character in its own view, keeping the face, the colors, the scarf, and the mark, then interprets the attributes and the kit in the local rules.</p>
+
+    <p>Progression is shared. One level across games. Ranks from E to S. Daily quests. A Mirror Trial that opens at level 15. The lobby screenshot is a level-1 guest named Wanderer with the Mirror Trial sitting at 1/15 — the goal is already on screen, even if the door is not.</p>
+
+    <p>The portable kit is small on purpose: a mobility move, two signatures, and an Overdrive. The landing page lists eight moves — Dash, Blink, Bolt, Nova, Rush, Guard, Summon, and Overdrive. Each game implements them in its own way. Dash on a rooftop is not Dash on a pier. The name stays. The verb changes.</p>
+
+    <figure class="shot">
+      <img src="/posts/supz-games/supz-game.png" alt="Lantern Pier gameplay: a pixel character fishing from a pier at sunset, with Night Market objectives, bait, and ability controls" width="1280" height="800" />
+      <figcaption>Lantern Pier, mid-run. Wanderer is fishing at sunset. The Night Market objectives, bait, and the kit — Dash, Steady, Bolt, Tide — sit on the same HUD. The capture used the engine’s Canvas 2D fallback.</figcaption>
+    </figure>
+
+    <h2>World hop and the Rift Pack</h2>
+
+    <p>Two mechanics make “every world” more than a skin.</p>
+
+    <p><strong>World hop.</strong> Some games move you into another game mid-run and carry the character, HP, and kit with you. The example that makes the idea click: a Riftdelve boss can drag you into a Riftshot duel. You do not reload a different save. You arrive as the same person, already hurt, still holding the same moves.</p>
+
+    <p><strong>Rift Pack.</strong> One inventory, carried between worlds. Loot appearance works everywhere. Its power is attuned per world, so a find is not a universal cheat code. Shards are the shared currency. The pack gains slots as the character levels. The pack is the reason a fishing game and a rooftop duel can share an economy without pretending they are the same sport.</p>
+
+    <div class="callout">
+      <div class="k">What is not shipped</div>
+      <p>The landing page lists Rift Gates as next, and multiplayer rooms, party hops, and trading — grouped as Together — as later. Those are plans. They are not on the beta. This series will not talk about them as if they were.</p>
+    </div>
+
+    <h2>The stack, without the brochure</h2>
+
+    <p>The project is a TypeScript npm-workspaces monorepo: <code>apps/platform</code>, <code>apps/api</code>, <code>apps/style-lab</code>, <code>games/*</code>, and shared <code>packages/*</code>. The platform is React 19 and Vite 7. The live site also serves a web app manifest and a service worker.</p>
+
+    <p>The API is Go 1.27 with <code>pgx</code>, backed by PostgreSQL. Characters, progress, inventory, and scores are stored per guest or email account. Hosting is DigitalOcean App Platform: the static frontend from the CDN, <code>/api</code> routed to the Go container.</p>
+
+    <p>Three shared packages do most of the interesting work.</p>
+
+    <p><code>packages/game-sdk</code> is the contract between the platform shell and each game: lifecycle, run seeds, results, touch and gamepad controls. The platform loads game modules dynamically. A new world is a module that honors the contract, not a fork of the lobby.</p>
+
+    <p><code>packages/engine</code> is the shared renderer and game loop: three.js / WebGL2, with a Canvas 2D fallback. Games draw at low resolution — 320×180 by default — and upscale with nearest-neighbor filtering. That is why the pier still looks like a pier when the capture machine cannot run software WebGL at a usable speed. The fallback is part of the engine, not a screenshot trick.</p>
+
+    <p><code>packages/sound</code> synthesizes every sound effect and music loop at runtime through WebAudio. Its README is blunt: no audio files. The games stay small because the soundtrack is a program.</p>
+
+    <p>Other shared packages cover character-core, combat, combat-view, iso, sprite-kit, ui, and api-client. CI checks golden fixtures against which the Go implementation of the game rules is tested. The rules live in two languages on purpose: the client has to feel immediate, and the server has to be the thing that can be wrong in public.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 340" role="img" aria-label="Supz.games stack: the React platform loads game modules through the SDK; games draw through the shared engine and synthesize sound; the Go API stores character state in PostgreSQL">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">One character, several runtimes</text>
+
+        <g class="pop"><rect class="dgm-box-accent" x="40" y="56" width="200" height="64" rx="11"/><text class="dgm-accent" x="140" y="84" text-anchor="middle" font-size="14" font-weight="700">platform</text><text class="dgm-muted" x="140" y="104" text-anchor="middle" font-size="11">React 19 · Vite 7</text></g>
+        <path class="dgm-flow draw" pathLength="1" d="M240 88 H300" />
+        <path class="dgm-arrow pop d2" d="M292 81 L306 88 L292 95 Z" />
+        <g class="pop d2"><rect class="dgm-box" x="308" y="56" width="180" height="64" rx="11"/><text class="dgm-ink" x="398" y="84" text-anchor="middle" font-size="14" font-weight="600">game-sdk</text><text class="dgm-muted" x="398" y="104" text-anchor="middle" font-size="11">lifecycle · seeds · input</text></g>
+        <path class="dgm-flow draw d2" pathLength="1" d="M488 88 H548" />
+        <path class="dgm-arrow pop d3" d="M540 81 L554 88 L540 95 Z" />
+        <g class="pop d3"><rect class="dgm-box" x="556" y="56" width="124" height="64" rx="11"/><text class="dgm-ink" x="618" y="84" text-anchor="middle" font-size="14" font-weight="600">games/*</text><text class="dgm-muted" x="618" y="104" text-anchor="middle" font-size="11">33 playable</text></g>
+
+        <path class="dgm-flow draw d3" pathLength="1" d="M618 120 V168" />
+        <path class="dgm-arrow pop d4" d="M611 160 L618 174 L625 160 Z" />
+        <g class="pop d4"><rect class="dgm-box" x="430" y="176" width="250" height="64" rx="11"/><text class="dgm-ink" x="555" y="204" text-anchor="middle" font-size="14" font-weight="600">engine + sound</text><text class="dgm-muted" x="555" y="224" text-anchor="middle" font-size="11">WebGL2 / Canvas 2D · WebAudio</text></g>
+
+        <path class="dgm-flow draw d3" pathLength="1" d="M140 120 V248 H200" />
+        <path class="dgm-arrow pop d4" d="M192 241 L206 248 L192 255 Z" />
+        <g class="pop d4"><rect class="dgm-box" x="208" y="216" width="200" height="64" rx="11"/><text class="dgm-ink" x="308" y="244" text-anchor="middle" font-size="14" font-weight="600">Go 1.27 API</text><text class="dgm-muted" x="308" y="264" text-anchor="middle" font-size="11">pgx · guest or email</text></g>
+        <path class="dgm-flow draw d4" pathLength="1" d="M408 248 H468" />
+        <path class="dgm-arrow pop d5" d="M460 241 L474 248 L460 255 Z" />
+        <g class="pop d5"><rect class="dgm-box-accent" x="476" y="216" width="164" height="64" rx="11"/><text class="dgm-accent" x="558" y="244" text-anchor="middle" font-size="14" font-weight="700">PostgreSQL</text><text class="dgm-muted" x="558" y="264" text-anchor="middle" font-size="11">character · pack · scores</text></g>
+
+        <text class="dgm-muted" x="360" y="318" text-anchor="middle" font-size="12">The shell stays thin. The character lives on the server. Each world is a module.</text>
+      </svg>
+      <figcaption>The platform loads a game; the game draws and sounds itself; the API keeps the person</figcaption>
+    </figure>
+
+    <h2>Why this is a series</h2>
+
+    <p>A platform like this is a pile of design choices that look obvious only after they have been made. Why one kit instead of a unique moveset per game. Why loot can look the same everywhere and still hit differently. Why the renderer falls back. Why a guest session is a first-class account rather than a demo mode. Later parts can take those apart one at a time.</p>
+
+    <p>For now the claim is smaller, and checkable. Open <a href="https://beta.supz.games/">beta.supz.games</a>, make a fighter, play two games that have nothing in common, and see whether the person who walks out of the second one is still the person who walked into the first. That is the whole product. Everything else is machinery in service of it.</p>
+
+    <div class="callout">
+      <div class="k">The takeaway</div>
+      <p>Supz.games is a browser platform of 33 playable retro games that share one character, one level, one kit, and one pack. World hop carries HP and moves across a mid-run cut. The stack is React 19, Vite 7, Go 1.27, and PostgreSQL, with a shared SDK, a low-resolution engine, and WebAudio synthesis. Rift Gates and Together are not shipped.</p>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>

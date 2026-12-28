@@ -63,7 +63,7 @@ export function SiteHeader() {
         <div className="mast-wrap">
           <div className="edition-bar mono">
             <span>The personal journal · {totals.articles} essays</span>
-            <span>AI · Go · Philosophy · Shelf</span>
+            <span>{series.map((item) => item.tag).join(" · ")} · Shelf</span>
           </div>
           <div className="mast-title-row">
             <Link className="mast-title" to="/" aria-label="Shogol home">
@@ -155,7 +155,7 @@ export function SiteHeader() {
               <Link to="/shelf">Shelf</Link>
               <Link to="/about">About</Link>
             </nav>
-            <p className="mono site-drawer-kicker">The three series</p>
+            <p className="mono site-drawer-kicker">The {totals.series} series</p>
             <nav className="site-drawer-series" aria-label="Series">
               {series.map((item) => (
                 <Link key={item.slug} to={`/series/${item.slug}`}>

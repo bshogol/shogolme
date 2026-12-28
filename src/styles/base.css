@@ -557,7 +557,7 @@ kbd {
   margin: 0 auto;
   padding: 40px var(--gutter) 24px;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1.7fr 1.2fr 1fr 1fr;
   gap: 32px 40px;
 }
 

@@ -4,7 +4,7 @@ export const X_HANDLE = "@borisshogol";
 export const GITHUB_URL = "https://github.com/bshogol";
 export const GITHUB_HANDLE = "bshogol";
 export const SHOJEY_URL = "https://github.com/bshogol/shojey";
-export const SUPZ_URL = "https://supz.games";
+export const SUPZ_URL = "https://beta.supz.games/";
 export const SITE_REPO_URL = "https://github.com/bshogol/shogolme";
 export const RSS_PATH = "/rss.xml";
 

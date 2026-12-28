@@ -130,7 +130,7 @@ function rss(data) {
   <channel>
     <title>Shogol</title>
     <link>${SITE}/</link>
-    <description>${escape("Long-form series on AI, Go, and philosophy by Boris Shogol.")}</description>
+    <description>${escape("Long-form series by Boris Shogol on AI, Go, philosophy, and the projects he ships.")}</description>
     <language>en</language>
     <lastBuildDate>${rfc822(data.articles[0]?.date)}</lastBuildDate>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
@@ -160,7 +160,7 @@ function atom(data) {
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Shogol</title>
-  <subtitle>${escape("Long-form series on AI, Go, and philosophy by Boris Shogol.")}</subtitle>
+  <subtitle>${escape("Long-form series by Boris Shogol on AI, Go, philosophy, and the projects he ships.")}</subtitle>
   <link href="${SITE}/" />
   <link rel="self" href="${SITE}/atom.xml" />
   <updated>${updated}</updated>

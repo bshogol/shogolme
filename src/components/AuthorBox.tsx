@@ -9,8 +9,8 @@ export function AuthorBox({ title, path }: { title: string; path: string }) {
       <p className="mono author-kicker">Written by</p>
       <p className="author-name">Boris Shogol</p>
       <p className="author-copy">
-        Long-form series on AI systems, Go, and philosophy at shogol.me. Follow along, or send this essay to someone
-        who would argue with it.
+        Long-form series at shogol.me on AI systems, Go, philosophy, and the projects he ships. Follow along, or send
+        this essay to someone who would argue with it.
       </p>
       <div className="author-actions">
         <a className="btn-ink mono" href={share} rel="noreferrer">

@@ -21,8 +21,9 @@ export type PageMeta = {
 /** Live host: apex `shogol.me` 308s to `www.shogol.me`. */
 export const SITE = "https://www.shogol.me";
 export { AUTHOR };
-export const SITE_DESCRIPTION = "Long-form series on AI, Go, and philosophy by Boris Shogol.";
-export const DEFAULT_TITLE = "Shogol — Long-form series on AI, Go, and philosophy";
+export const SITE_DESCRIPTION =
+  "Long-form series by Boris Shogol on AI, Go, philosophy, and the projects he ships.";
+export const DEFAULT_TITLE = "Shogol — Long-form series by Boris Shogol";
 export const OG_IMAGE = `${SITE}/og.png`;
 export const TWITTER_HANDLE = "@borisshogol";
 
