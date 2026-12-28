@@ -76,28 +76,70 @@ function relatedWords(value: string): string[] {
   ];
 }
 
-/** One article from each other series, preferring shared words in the title, dek, and category. */
+/** Hand-picked bridges where two series actually share an argument. */
+const CURATED_RELATED: Record<string, string[]> = {
+  "ancient-answers/18-marys-room": ["tokens-to-agents/02-what-is-an-llm", "tokens-to-agents/01-the-big-picture"],
+  "ancient-answers/17-the-chinese-room": ["tokens-to-agents/12-what-is-an-agent", "tokens-to-agents/02-what-is-an-llm"],
+  "ancient-answers/03-the-cave-and-the-divided-line": ["tokens-to-agents/09-prompting-and-context"],
+  "ancient-answers/04-the-ship-of-theseus": ["advanced-go-patterns/02-interface-design"],
+  "ancient-answers/16-free-will-and-compatibilism": ["tokens-to-agents/12-what-is-an-agent"],
+  "ancient-answers/08-phronesis": ["advanced-go-patterns/01-functional-options"],
+  "ancient-answers/13-skepticism-and-the-regress": ["tokens-to-agents/15-evaluation-safety-future"],
+  "tokens-to-agents/01-the-big-picture": ["ancient-answers/17-the-chinese-room"],
+  "tokens-to-agents/02-what-is-an-llm": ["ancient-answers/18-marys-room"],
+  "tokens-to-agents/12-what-is-an-agent": ["ancient-answers/17-the-chinese-room"],
+  "tokens-to-agents/15-evaluation-safety-future": ["ancient-answers/13-skepticism-and-the-regress"],
+  "advanced-go-patterns/01-functional-options": ["tokens-to-agents/10-the-harness"],
+  "advanced-go-patterns/05-context": ["tokens-to-agents/07-the-inference-engine"],
+  "advanced-go-patterns/02-interface-design": ["ancient-answers/04-the-ship-of-theseus"],
+};
+
+function hasWord(hay: string, word: string): boolean {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`).test(hay);
+}
+
+/** Related essays from other series. Curated bridges first, then word-boundary
+ *  matches. Zero-score leftovers are dropped so unrelated articles never appear. */
 export function relatedInOtherSeries(article: ArticleMeta, limit = 2): ArticleMeta[] {
+  const picked: ArticleMeta[] = [];
+  const seen = new Set<string>();
+
+  const take = (other: ArticleMeta | undefined) => {
+    if (!other || other.series === article.series || seen.has(other.series)) return;
+    seen.add(other.series);
+    picked.push(other);
+  };
+
+  for (const key of CURATED_RELATED[article.key] ?? []) {
+    take(articlesByKey.get(key));
+    if (picked.length >= limit) return picked;
+  }
+
   const words = relatedWords(`${article.title} ${article.dek} ${article.category}`);
   const ranked = articles
     .filter((other) => other.series !== article.series)
     .map((other) => {
       const hay = `${other.title} ${other.dek} ${other.category}`.toLowerCase();
       let score = 0;
-      for (const word of words) if (hay.includes(word)) score += 1;
+      for (const word of words) if (hasWord(hay, word)) score += 1;
       return { other, score };
     })
+    .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score || (a.other.date < b.other.date ? 1 : -1));
 
-  const picked: ArticleMeta[] = [];
-  const seen = new Set<string>();
   for (const row of ranked) {
-    if (seen.has(row.other.series)) continue;
-    seen.add(row.other.series);
-    picked.push(row.other);
+    take(row.other);
     if (picked.length >= limit) break;
   }
   return picked;
+}
+
+/** The series that follows this one in reading order, wrapping to the first. */
+export function nextSeries(slug: string): Series | undefined {
+  const index = series.findIndex((item) => item.slug === slug);
+  if (index < 0) return undefined;
+  return series[(index + 1) % series.length];
 }
 
 // ---------------------------------------------------------------------------

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { onComboKeyDown, trapTab } from "../lib/combo";
-import { articlePath, pad2 } from "../lib/content";
-import { search } from "../lib/search";
+import { searchJumps } from "../lib/search";
 import { SearchIcon } from "./SiteHeader";
 
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -14,10 +13,10 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   onCloseRef.current = onClose;
   const navigate = useNavigate();
 
-  const hits = useMemo(() => search(query, 8), [query]);
+  const hits = useMemo(() => searchJumps(query, 12), [query]);
   const listId = "search-palette-list";
   const searching = query.trim().length > 0;
-  const activeId = searching && hits[active] ? `search-palette-opt-${active}` : undefined;
+  const activeId = hits[active] ? `search-palette-opt-${active}` : undefined;
 
   useEffect(() => {
     if (!open) return;
@@ -45,11 +44,15 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
   const go = (index: number) => {
     const hit = hits[index];
     if (!hit) return;
-    navigate(articlePath(hit.article));
+    if (hit.external) {
+      window.location.assign(hit.href);
+    } else {
+      navigate(hit.href);
+    }
     onClose();
   };
 
-  const resultLabel = searching ? `${hits.length} ${hits.length === 1 ? "result" : "results"}` : "";
+  const resultLabel = `${hits.length} ${hits.length === 1 ? "result" : "results"}`;
 
   return (
     <div className="palette-scrim" onClick={onClose} role="presentation">
@@ -58,7 +61,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
         className="palette"
         role="dialog"
         aria-modal="true"
-        aria-label="Search articles"
+        aria-label="Quick jump"
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => {
           trapTab(event, dialogRef.current);
@@ -71,11 +74,11 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
             ref={inputRef}
             role="combobox"
             value={query}
-            placeholder="Search articles, series, sections…"
-            aria-label="Search articles"
+            placeholder="Search essays, series, shelf, pages…"
+            aria-label="Search essays, series, shelf, and pages"
             aria-autocomplete="list"
-            aria-expanded={searching}
-            aria-controls={searching ? listId : undefined}
+            aria-expanded={true}
+            aria-controls={listId}
             aria-activedescendant={activeId}
             autoComplete="off"
             spellCheck={false}
@@ -91,32 +94,34 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
           {resultLabel}
         </p>
 
-        {searching && (
-          <ul id={listId} className="palette-results" role="listbox" aria-label="Search results">
-            {hits.map((hit, index) => (
-              <li key={hit.article.key} role="presentation">
-                <button
-                  type="button"
-                  id={`search-palette-opt-${index}`}
-                  role="option"
-                  aria-selected={index === active}
-                  tabIndex={-1}
-                  className={`palette-hit${index === active ? " is-active" : ""}`}
-                  onMouseEnter={() => setActive(index)}
-                  onClick={() => go(index)}
-                >
-                  <span className="mono palette-hit-num">{pad2(hit.article.part)}</span>
-                  <span className="palette-hit-text">
-                    <span className="palette-hit-title">{hit.article.title}</span>
-                    <span className="palette-hit-sub">{hit.heading ? `§ ${hit.heading}` : hit.article.dek}</span>
-                  </span>
-                  <span className="mono palette-hit-series">{hit.article.seriesTitle}</span>
-                </button>
-              </li>
-            ))}
-            {!hits.length && <li className="palette-empty">No article matches “{query}”.</li>}
-          </ul>
-        )}
+        <ul id={listId} className="palette-results" role="listbox" aria-label="Search results">
+          {hits.map((hit, index) => (
+            <li key={hit.id} role="presentation">
+              <button
+                type="button"
+                id={`search-palette-opt-${index}`}
+                role="option"
+                aria-selected={index === active}
+                tabIndex={-1}
+                className={`palette-hit${index === active ? " is-active" : ""}`}
+                onMouseEnter={() => setActive(index)}
+                onClick={() => go(index)}
+              >
+                <span className="mono palette-hit-num">{String(index + 1).padStart(2, "0")}</span>
+                <span className="palette-hit-text">
+                  <span className="palette-hit-title">{hit.title}</span>
+                  <span className="palette-hit-sub">{hit.sub}</span>
+                </span>
+                <span className="mono palette-hit-series">{hit.group}</span>
+              </button>
+            </li>
+          ))}
+          {!hits.length && (
+            <li className="palette-empty">
+              {searching ? `Nothing matches “${query}”.` : "Start typing to jump."}
+            </li>
+          )}
+        </ul>
       </div>
     </div>
   );

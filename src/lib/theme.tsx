@@ -9,7 +9,7 @@ function paint(theme: Theme) {
   root.style.colorScheme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+    ?.setAttribute("content", theme === "dark" ? "#121110" : "#f7f3eb");
 }
 
 /** The OS decides, and keeps deciding: no toggle, no stored preference. The

@@ -20,7 +20,9 @@ const { render, routes } = await import(resolve(root, "dist-ssr/entry-server.js"
 const template = readFileSync(resolve(dist, "index.html"), "utf8");
 const index = JSON.parse(readFileSync(resolve(root, "src/content/generated/index.json"), "utf8"));
 
-const SITE = "https://shogol.me";
+const SITE = "https://www.shogol.me";
+/** Existing feed readers stored GUIDs on the apex host. Keep those IDs stable. */
+const GUID_ORIGIN = "https://shogol.me";
 
 const escape = (value) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -84,6 +86,8 @@ function sitemap(data) {
   const urls = [
     { path: "/", lastmod: data.articles[0]?.date },
     { path: "/series", lastmod: data.articles[0]?.date },
+    { path: "/shelf", lastmod: data.articles[0]?.date },
+    { path: "/about", lastmod: data.articles[0]?.date },
     ...data.series.map((series) => {
       const parts = data.articles.filter((article) => article.series === series.slug);
       const lastmod = parts.map((article) => article.date).sort().at(-1);
@@ -111,10 +115,11 @@ function rss(data) {
   const items = data.articles
     .map((article) => {
       const url = loc(`/posts/${article.series}/${article.file}`);
+      const guid = `${GUID_ORIGIN}/posts/${article.series}/${article.file}`;
       return `    <item>
       <title>${escape(article.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="true">${guid}</guid>
       <pubDate>${rfc822(article.date)}</pubDate>
       <description>${escape(article.dek)}</description>
     </item>`;
@@ -139,11 +144,12 @@ function atom(data) {
   const entries = data.articles
     .map((article) => {
       const url = loc(`/posts/${article.series}/${article.file}`);
+      const id = `${GUID_ORIGIN}/posts/${article.series}/${article.file}`;
       const when = `${article.date}T00:00:00Z`;
       return `  <entry>
     <title>${escape(article.title)}</title>
     <link href="${url}" />
-    <id>${url}</id>
+    <id>${id}</id>
     <published>${when}</published>
     <updated>${when}</updated>
     <summary>${escape(article.dek)}</summary>

@@ -1,0 +1,47 @@
+.about-block {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  max-width: 46rem;
+}
+
+.about-block h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.about-block p,
+.about-projects span {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.about-block a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-projects,
+.about-follow {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.about-projects li {
+  display: grid;
+  gap: 4px;
+}
+
+.about-projects a,
+.about-follow a {
+  font-weight: 600;
+}
+
+.about-shelf .btn-accent {
+  margin-top: 16px;
+  text-decoration: none;
+}

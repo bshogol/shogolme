@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
 /** Arming the hidden state has to happen before paint, and the prerenderer has
@@ -10,6 +10,7 @@ const useArmEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 export function ArticleBody({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const [lightbox, setLightbox] = useState<string | null>(null);
 
   // In-app navigation for the sibling links baked into the prose.
   useEffect(() => {
@@ -87,7 +88,65 @@ export function ArticleBody({ html }: { html: string }) {
     return () => observer.disconnect();
   }, [html]);
 
-  return <div className="prose" ref={ref} dangerouslySetInnerHTML={{ __html: html }} />;
+  useArmEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const diagrams = Array.from(root.querySelectorAll<HTMLElement>(".diagram"));
+    const cleanups: Array<() => void> = [];
+
+    for (const figure of diagrams) {
+      figure.classList.add("is-scrollable");
+      if (!figure.querySelector(".diagram-expand")) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "diagram-expand mono";
+        button.textContent = "Enlarge diagram";
+        figure.appendChild(button);
+      }
+      const open = () => {
+        const svg = figure.querySelector("svg");
+        if (svg) setLightbox(svg.outerHTML);
+      };
+      const onClick = (event: Event) => {
+        const target = event.target as HTMLElement;
+        if (target.closest(".diagram-expand") || window.matchMedia("(max-width: 720px)").matches) {
+          event.preventDefault();
+          open();
+        }
+      };
+      figure.addEventListener("click", onClick);
+      cleanups.push(() => figure.removeEventListener("click", onClick));
+    }
+
+    return () => cleanups.forEach((fn) => fn());
+  }, [html]);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lightbox]);
+
+  return (
+    <>
+      <div className="prose" ref={ref} dangerouslySetInnerHTML={{ __html: html }} />
+      {lightbox && (
+        <div className="diagram-lightbox" role="dialog" aria-modal="true" aria-label="Diagram" onClick={() => setLightbox(null)}>
+          <button type="button" className="diagram-lightbox-close mono" onClick={() => setLightbox(null)}>
+            Close
+          </button>
+          <div className="diagram-lightbox-stage" onClick={(event) => event.stopPropagation()} dangerouslySetInnerHTML={{ __html: lightbox }} />
+        </div>
+      )}
+    </>
+  );
 }
 
 function markCopied(button: HTMLButtonElement) {

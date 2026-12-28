@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { AUTHOR, SAME_AS } from "./links";
 
 export type PageMeta = {
   title: string;
@@ -12,15 +13,21 @@ export type PageMeta = {
   headline?: string;
   /** `YYYY-MM-DD` from the content registry. */
   published?: string;
+  /** Absolute or site-relative Open Graph image. Defaults to the site card. */
+  image?: string;
+  imageAlt?: string;
 };
 
-export const SITE = "https://shogol.me";
-export const AUTHOR = "Boris Shogol";
+/** Live host: apex `shogol.me` 308s to `www.shogol.me`. */
+export const SITE = "https://www.shogol.me";
+export { AUTHOR };
 export const SITE_DESCRIPTION = "Long-form series on AI, Go, and philosophy by Boris Shogol.";
 export const DEFAULT_TITLE = "Shogol — Long-form series on AI, Go, and philosophy";
 export const OG_IMAGE = `${SITE}/og.png`;
+export const TWITTER_HANDLE = "@borisshogol";
 
 const WEBSITE_ID = `${SITE}/#website`;
+const PERSON_ID = `${SITE}/#person`;
 
 let captured: PageMeta | null = null;
 
@@ -31,10 +38,14 @@ export function takeCapturedMeta(): PageMeta | null {
   return meta;
 }
 
-/** Home is `https://shogol.me/`. Every other path is slash-free. */
+/** Home is `https://www.shogol.me/`. Every other path is slash-free. */
 export function canonical(path: string): string {
   if (path === "/" || path === "") return `${SITE}/`;
   return `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function articleOgPath(series: string, file: string): string {
+  return `/og/${series}__${file}.png`;
 }
 
 function esc(value: string): string {
@@ -45,6 +56,21 @@ function esc(value: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function absUrl(pathOrUrl: string): string {
+  if (pathOrUrl.startsWith("http://") || pathOrUrl.startsWith("https://")) return pathOrUrl;
+  return `${SITE}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
+}
+
+function personNode() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: AUTHOR,
+    url: `${SITE}/about`,
+    sameAs: SAME_AS,
+  };
+}
+
 function websiteNode() {
   return {
     "@type": "WebSite",
@@ -53,7 +79,8 @@ function websiteNode() {
     url: `${SITE}/`,
     description: SITE_DESCRIPTION,
     inLanguage: "en",
-    author: { "@type": "Person", name: AUTHOR },
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
   };
 }
 
@@ -61,11 +88,14 @@ export function structuredData(meta: PageMeta): Record<string, unknown> | null {
   if (meta.noindex) return null;
   const url = canonical(meta.path ?? "/");
   const website = websiteNode();
+  const person = personNode();
+  const image = absUrl(meta.image ?? OG_IMAGE);
   if (meta.type === "article" && meta.published) {
     return {
       "@context": "https://schema.org",
       "@graph": [
         website,
+        person,
         {
           "@type": "BlogPosting",
           headline: meta.headline ?? meta.title,
@@ -73,20 +103,22 @@ export function structuredData(meta: PageMeta): Record<string, unknown> | null {
           datePublished: meta.published,
           url,
           mainEntityOfPage: url,
-          image: OG_IMAGE,
+          image,
           inLanguage: "en",
-          author: { "@type": "Person", name: AUTHOR },
+          author: { "@id": PERSON_ID },
           isPartOf: { "@id": WEBSITE_ID },
         },
       ],
     };
   }
-  return { "@context": "https://schema.org", ...website };
+  return { "@context": "https://schema.org", "@graph": [website, person] };
 }
 
 /** Tags injected before `</head>`. Title and description are updated separately. */
 export function renderExtraHead(meta: PageMeta): string {
   const url = meta.noindex ? null : canonical(meta.path ?? "/");
+  const image = absUrl(meta.image ?? OG_IMAGE);
+  const imageAlt = meta.imageAlt ?? "Shogol";
   const tags: string[] = [];
   if (url) tags.push(`<link rel="canonical" href="${esc(url)}" data-seo="canonical" />`);
   else tags.push(`<meta name="robots" content="noindex" data-seo="robots" />`);
@@ -97,15 +129,17 @@ export function renderExtraHead(meta: PageMeta): string {
   tags.push(
     `<meta property="og:type" content="${meta.type === "article" ? "article" : "website"}" data-seo="og:type" />`,
   );
-  tags.push(`<meta property="og:image" content="${OG_IMAGE}" data-seo="og:image" />`);
+  tags.push(`<meta property="og:image" content="${esc(image)}" data-seo="og:image" />`);
   tags.push(`<meta property="og:image:width" content="1200" data-seo="og:image:width" />`);
   tags.push(`<meta property="og:image:height" content="630" data-seo="og:image:height" />`);
-  tags.push(`<meta property="og:image:alt" content="Shogol" data-seo="og:image:alt" />`);
+  tags.push(`<meta property="og:image:alt" content="${esc(imageAlt)}" data-seo="og:image:alt" />`);
   tags.push(`<meta property="og:site_name" content="Shogol" data-seo="og:site_name" />`);
   tags.push(`<meta name="twitter:card" content="summary_large_image" data-seo="twitter:card" />`);
+  tags.push(`<meta name="twitter:site" content="${TWITTER_HANDLE}" data-seo="twitter:site" />`);
+  tags.push(`<meta name="twitter:creator" content="${TWITTER_HANDLE}" data-seo="twitter:creator" />`);
   tags.push(`<meta name="twitter:title" content="${esc(meta.title)}" data-seo="twitter:title" />`);
   tags.push(`<meta name="twitter:description" content="${esc(meta.description)}" data-seo="twitter:description" />`);
-  tags.push(`<meta name="twitter:image" content="${OG_IMAGE}" data-seo="twitter:image" />`);
+  tags.push(`<meta name="twitter:image" content="${esc(image)}" data-seo="twitter:image" />`);
   tags.push(
     `<link rel="alternate" type="application/rss+xml" title="Shogol" href="${SITE}/rss.xml" data-seo="rss" />`,
   );
@@ -137,5 +171,15 @@ export function usePageMeta(meta: PageMeta): void {
     description.content = meta.description;
     document.head.querySelectorAll("[data-seo]").forEach((node) => node.remove());
     document.head.insertAdjacentHTML("beforeend", renderExtraHead(meta));
-  }, [meta.title, meta.description, meta.path, meta.noindex, meta.type, meta.headline, meta.published]);
+  }, [
+    meta.title,
+    meta.description,
+    meta.path,
+    meta.noindex,
+    meta.type,
+    meta.headline,
+    meta.published,
+    meta.image,
+    meta.imageAlt,
+  ]);
 }

@@ -1,64 +1,63 @@
 /* =========================================================================
-   Tokens — dflux frontend design language.
-
-   Two scopes live here. The site shell (home, series, 404) is the *marketing*
-   scope: pure grounds, blue as a pointer. The article pages are the *docs*
-   scope: one neutral grey ramp, no brand hue at all, prefixed --d-* so a
-   sub-tree palette can never hand a shared component the wrong value shape.
+   Tokens — blue-accent Bold Magazine.
+   Warm ivory paper, deep ink, editorial cobalt. Dark mode keeps the same
+   magazine structure on an ink ground with luminous blue.
    ========================================================================= */
 
 :root {
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---- marketing scope · light ---------------------------------------- */
-  --bg: #ffffff;
-  --panel: #fafafa;
-  --panel-2: #f4f4f5;
-  --panel-3: #e4e4e7;
-  --fg: #09090b;
-  --text-2: #52525b;
-  /* --text-3 / --text-4 clear 4.5:1 on #fff and on the #fafafa panel. */
-  --text-3: #5e636b;
-  --text-4: #6c7078;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.12);
-  --border-hover: rgba(0, 0, 0, 0.18);
-  --blue: #2563eb;
-  --blue-hi: #3b82f6;
-  --blue-soft: rgba(37, 99, 235, 0.1);
+  --bg: #f7f3eb;
+  --paper: #f7f3eb;
+  --paper-2: #efeae0;
+  --panel: #efeae0;
+  --panel-2: #e7e0d3;
+  --panel-3: #d4cdc0;
+  --fg: #121110;
+  --ink: #121110;
+  --text-2: #4a4640;
+  --text-3: #5f5a52;
+  --text-4: #6d675e;
+  --border: #d4cdc0;
+  --border-strong: #121110;
+  --border-hover: #4a4640;
+  --rule: #d4cdc0;
+  --blue: #1d4ed8;
+  --blue-hi: #2563eb;
+  --blue-soft: rgba(29, 78, 216, 0.12);
   --blue-glow: rgba(37, 99, 235, 0.28);
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --scrim: rgba(9, 9, 11, 0.32);
-  --lift: 0 24px 80px -32px rgba(0, 0, 0, 0.28), 0 8px 24px -12px rgba(0, 0, 0, 0.1);
+  --accent-dark-fg: #60a5fa;
+  --header-bg: rgba(247, 243, 235, 0.92);
+  --scrim: rgba(18, 17, 16, 0.42);
+  --lift: 0 24px 80px -32px rgba(18, 17, 16, 0.28), 0 8px 24px -12px rgba(18, 17, 16, 0.1);
 
-  /* ---- docs / wiki scope · light --------------------------------------- */
-  --d-surface: #ffffff;
-  --d-muted: #fafaf9;
-  --d-subtle: #f3f3f1;
-  --d-border: #e5e5e2;
-  --d-border-strong: #a8a8a4;
-  --d-ink: #0a0a0a;
-  --d-ink-strong: #0a0a0a;
-  /* Muted and subtle both clear 4.5:1 on #fff and on #f3f3f1. */
-  --d-ink-muted: #565b63;
-  --d-ink-subtle: #6a6e76;
-  --d-nav-active: #f0f0ee;
-  --d-nav-active-fg: #0a0a0a;
-  --d-code-bg: #fafaf9;
-  --d-code-head: #f3f3f1;
-  --d-warn: #aa7614;
-  --d-danger: #c43c3c;
+  --d-surface: #f7f3eb;
+  --d-muted: #efeae0;
+  --d-subtle: #e7e0d3;
+  --d-border: #d4cdc0;
+  --d-border-strong: #121110;
+  --d-ink: #121110;
+  --d-ink-strong: #121110;
+  --d-ink-muted: #4a4640;
+  --d-ink-subtle: #5f5a52;
+  --d-nav-active: #efeae0;
+  --d-nav-active-fg: #121110;
+  --d-code-bg: #efeae0;
+  --d-code-head: #e7e0d3;
+  --d-warn: #8a5a10;
+  --d-danger: #b42318;
 
-  /* ---- layout & motion ------------------------------------------------- */
-  --container: 1120px;
-  --header-h: 64px;
+  --container: 1160px;
+  --header-h: 52px;
+  --sticky-h: 52px;
   --gutter: 1.5rem;
-  --radius-card: 12px;
+  --radius-card: 0;
   --prose: 42rem;
-  --col: 56rem;
-  --rail: 17rem;
-  --outline: 13.5rem;
+  --col: 46rem;
+  --rail: 16rem;
+  --outline: 14.5rem;
   --ease-beat: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 0.15s;
   --dur-base: 0.24s;
@@ -66,41 +65,43 @@
 }
 
 [data-theme="dark"] {
-  --bg: #000000;
-  --panel: #0a0a0a;
-  --panel-2: #111111;
-  --panel-3: #161616;
-  --fg: #ededed;
-  --text-2: #a1a1aa;
-  /* --text-3 / --text-4 clear 4.5:1 on #000 and on the #0a0a0a / #111 panels. */
-  --text-3: #8a8f98;
-  --text-4: #7c8088;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --blue: #3b82f6;
-  --blue-hi: #60a5fa;
-  --blue-soft: rgba(59, 130, 246, 0.12);
-  --blue-glow: rgba(59, 130, 246, 0.35);
-  --header-bg: rgba(0, 0, 0, 0.72);
-  --scrim: rgba(0, 0, 0, 0.6);
+  --bg: #121110;
+  --paper: #121110;
+  --paper-2: #1b1917;
+  --panel: #1b1917;
+  --panel-2: #24211e;
+  --panel-3: #2e2a26;
+  --fg: #f7f3eb;
+  --ink: #f7f3eb;
+  --text-2: #d4cdc0;
+  --text-3: #b7b0a4;
+  --text-4: #9c958a;
+  --border: rgba(247, 243, 235, 0.14);
+  --border-strong: #f7f3eb;
+  --border-hover: #d4cdc0;
+  --rule: rgba(247, 243, 235, 0.16);
+  --blue: #60a5fa;
+  --blue-hi: #93c5fd;
+  --blue-soft: rgba(96, 165, 250, 0.16);
+  --blue-glow: rgba(96, 165, 250, 0.35);
+  --accent-dark-fg: #60a5fa;
+  --header-bg: rgba(18, 17, 16, 0.92);
+  --scrim: rgba(0, 0, 0, 0.62);
   --lift: 0 40px 120px -48px rgba(0, 0, 0, 0.9), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
 
-  --d-surface: #0a0a0a;
-  --d-muted: #121212;
-  --d-subtle: #1a1a1a;
-  --d-border: #262629;
-  --d-border-strong: #404146;
-  /* Cool off-white: pure #fff on near-black glares at body size. */
-  --d-ink: #d6dae2;
-  --d-ink-strong: #ffffff;
-  --d-ink-muted: #8a8f98;
-  /* Lighter than the old subtle so it clears 4.5:1 on #0a0a0a and #121212. */
-  --d-ink-subtle: #80858d;
-  --d-nav-active: #212121;
-  --d-nav-active-fg: #ffffff;
-  --d-code-bg: #121212;
-  --d-code-head: #18181a;
+  --d-surface: #121110;
+  --d-muted: #1b1917;
+  --d-subtle: #24211e;
+  --d-border: rgba(247, 243, 235, 0.14);
+  --d-border-strong: #f7f3eb;
+  --d-ink: #f3eee4;
+  --d-ink-strong: #f7f3eb;
+  --d-ink-muted: #cfc6b8;
+  --d-ink-subtle: #b7b0a4;
+  --d-nav-active: #24211e;
+  --d-nav-active-fg: #f7f3eb;
+  --d-code-bg: #1b1917;
+  --d-code-head: #24211e;
   --d-warn: #e0b05c;
   --d-danger: #e87a7a;
 }

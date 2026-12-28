@@ -12,12 +12,14 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = resolve(root, "dist");
 const index = JSON.parse(readFileSync(resolve(root, "src/content/generated/index.json"), "utf8"));
 
-const SITE = "https://shogol.me";
+const SITE = "https://www.shogol.me";
 const failures = [];
 
 const files = [
   { file: "index.html", canonical: `${SITE}/` },
   { file: "series.html", canonical: `${SITE}/series` },
+  { file: "shelf.html", canonical: `${SITE}/shelf` },
+  { file: "about.html", canonical: `${SITE}/about` },
   ...index.series.map((series) => ({
     file: `series/${series.slug}.html`,
     canonical: `${SITE}/series/${series.slug}`,
@@ -57,7 +59,23 @@ for (const entry of files) {
     if (href !== entry.canonical) failures.push(`${entry.file}: canonical ${href} !== ${entry.canonical}`);
   }
 
+  if (entry.file === "about.html" && /\[[^\]]+\]/.test(page.replace(/<script[\s\S]*?<\/script>/g, ""))) {
+    failures.push("about.html still contains a bracketed placeholder");
+  }
+
+  if (!page.includes('name="twitter:site"') || !page.includes("@borisshogol")) {
+    failures.push(`${entry.file}: missing twitter:site @borisshogol`);
+  }
+  if (!page.includes('name="twitter:creator"')) {
+    failures.push(`${entry.file}: missing twitter:creator`);
+  }
+
   if (!entry.article) continue;
+
+  const ogFile = `og/${entry.article.series}__${entry.article.file}.png`;
+  if (!existsSync(resolve(dist, ogFile))) failures.push(`missing ${ogFile}`);
+  const ogUrl = `${SITE}/${ogFile}`;
+  if (!page.includes(ogUrl)) failures.push(`${entry.file}: missing article OG image ${ogUrl}`);
   const generated = JSON.parse(
     readFileSync(resolve(root, "src/content/generated/articles", `${entry.article.series}__${entry.article.file}.json`), "utf8"),
   );
@@ -73,6 +91,22 @@ for (const name of ["sitemap.xml", "robots.txt", "rss.xml", "atom.xml"]) {
 
 const robots = existsSync(resolve(dist, "robots.txt")) ? readFileSync(resolve(dist, "robots.txt"), "utf8") : "";
 if (robots && !robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) failures.push("robots.txt is missing the sitemap URL");
+
+const sitemap = existsSync(resolve(dist, "sitemap.xml")) ? readFileSync(resolve(dist, "sitemap.xml"), "utf8") : "";
+if (sitemap && !sitemap.includes(`${SITE}/shelf`)) failures.push("sitemap.xml is missing /shelf");
+if (sitemap && !sitemap.includes(`${SITE}/about`)) failures.push("sitemap.xml is missing /about");
+
+const rss = existsSync(resolve(dist, "rss.xml")) ? readFileSync(resolve(dist, "rss.xml"), "utf8") : "";
+if (rss && !rss.includes("<guid isPermaLink=\"true\">https://shogol.me/posts/")) {
+  failures.push("rss.xml GUIDs should stay on the original apex host");
+}
+
+const shelf = JSON.parse(readFileSync(resolve(root, "src/content/shelf.json"), "utf8"));
+for (const item of [...shelf.favorites, ...shelf.upNext]) {
+  if (!existsSync(resolve(dist, "shelf", `${item.id}.webp`)) && !existsSync(resolve(dist, "shelf", `${item.id}.svg`))) {
+    failures.push(`missing shelf cover for ${item.id}`);
+  }
+}
 
 if (failures.length) {
   console.error(`check: ${failures.length} problem${failures.length === 1 ? "" : "s"}`);

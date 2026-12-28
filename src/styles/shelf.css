@@ -1,0 +1,254 @@
+.shelf-page,
+.about-page {
+  padding-top: 36px;
+}
+
+.shelf-hero,
+.about-hero {
+  padding-bottom: 28px;
+  border-bottom: 2.5px solid var(--ink);
+  margin-bottom: 28px;
+}
+
+.top-two {
+  background: #121110;
+  color: #f7f3eb;
+  padding: 32px;
+  margin-bottom: 28px;
+  border-top: 4px solid #2563eb;
+}
+
+.top-two-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #60a5fa;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.top-two-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.top-two-col {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.top-two-col:first-child {
+  padding-right: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.top-two-cover,
+.print-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #1b1917;
+  display: block;
+}
+
+.top-two-num {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: #60a5fa;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top-two h2 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  margin: 4px 0 6px;
+  color: #f7f3eb;
+}
+
+.top-two .meta {
+  font-size: 12px;
+  color: #a8a29e;
+  margin-bottom: 12px;
+}
+
+.top-two .quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: #f5f0e6;
+}
+
+.shelf-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  padding: 12px 0 16px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 8px;
+}
+
+.sticky-bar.is-on ~ * .shelf-toolbar,
+body:has(.sticky-bar.is-on) .shelf-toolbar {
+  top: var(--sticky-h);
+}
+
+.shelf-toggle {
+  display: inline-flex;
+  border: 1.5px solid var(--ink);
+  margin-bottom: 12px;
+}
+
+.shelf-toggle button {
+  min-height: 40px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.shelf-toggle button.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 6px 14px;
+  min-height: 36px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+}
+
+.tab.active {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.shelf-filter input {
+  width: min(28rem, 100%);
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid var(--ink);
+}
+
+.print-col {
+  padding: 22px 20px;
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.print-col:nth-child(3n) {
+  border-right: none;
+}
+
+.print-cover {
+  max-width: 148px;
+}
+
+.p-cat {
+  font-size: 10.5px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.p-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.p-meta {
+  font-size: 11.5px;
+  color: var(--text-4);
+  margin-top: 3px;
+}
+
+.p-sum {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.p-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14.5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.p-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.shelf-empty {
+  padding: 32px 0;
+  color: var(--text-3);
+}
+
+@media (max-width: 920px) {
+  .top-two-grid,
+  .print-grid {
+    grid-template-columns: 1fr;
+  }
+  .top-two-col:first-child {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 22px;
+  }
+  .print-col {
+    border-right: none;
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .top-two {
+    padding: 22px 18px;
+  }
+  .top-two h2 {
+    font-size: 24px;
+  }
+  .top-two-col {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+}

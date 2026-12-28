@@ -3,18 +3,12 @@
 The Shogol wiki — long-form series presented as reference articles rather than a
 blog feed. React + TypeScript on Vite, prerendered to static HTML at build time.
 
-Design language: **dflux frontend**. Two scopes, deliberately different:
-
-- **Site shell** (home, series, 404) — marketing scope: pure white/black ground,
-  hairline rules, blue only as a pointer (eyebrow dot, focus rings, hover ink).
-  The home hero sits on a slow field of the same blue and neutral mist. It is a
-  small WebGL shader with no graphics library: it pauses offscreen and when the
-  tab is hidden, and it stays a static wash under `prefers-reduced-motion`,
-  save-data, or when WebGL is missing.
-- **Article pages** — docs scope: one neutral grey ramp all the way down, no
-  brand hue at all. Sticky series rail on the left, article in the middle, "on
-  this page" outline on the right. Colour appears only where colour is the
-  message: syntax highlighting and warning callouts.
+Design language: **blue-accent Bold Magazine**. Warm ivory paper (`#f7f3eb`),
+deep ink (`#121110`), and editorial cobalt (`#1d4ed8` / `#2563eb`). The home
+page is an asymmetric cover; `/shelf` carries the dark All-Time Top Two spread.
+Article pages keep a comfortable reading column, with a sticky “On this page”
+outline on desktop and a contents bar on small screens. Ambient cover motion
+respects `prefers-reduced-motion`.
 
 Theme is system-only: `prefers-color-scheme` decides, there is no toggle and no
 stored preference. It is painted before first paint, so no flash, and it follows
@@ -30,17 +24,17 @@ scripts/gen-content.mjs       Build step: lifts each .prose block out of the HTM
                               Prints the article count.
 scripts/prerender.mjs         Build step: renders every route to static HTML with real <title>,
                               meta description and canonical link. Prints the page count.
-src/pages/                    Home · SeriesIndex (/series) · Series (/series/:slug) · Article · NotFound
-src/components/               SiteHeader (64px bar + ⌘K palette) · SiteFooter · SeriesDirectory · ArticleBody
-src/styles/                   tokens · base (shell) · home (marketing) · wiki (docs) · code
+src/pages/                    Home · SeriesIndex (/series) · Series (/series/:slug) · Shelf · About · Article · NotFound
+src/components/               SiteHeader (masthead + sticky bar + ⌘K palette) · SiteFooter · SeriesDirectory · ArticleBody
+src/styles/                   tokens · base (shell) · home · wiki · shelf · about · code
+src/content/shelf.json        Favorites and Up Next for `/shelf`
+public/shelf/                 Local 2:3 cover thumbnails (WebP, with SVG fallbacks)
 ```
 
-The home page is a short statement, a search field, one continue link to the
-newest article, then a **numbered directory** of series, each previewing its
-first six parts. `/series` is the same directory with every part listed.
-Neither the top bar nor the home page grows a row per article as series
-accumulate — the bar carries one `Series` entry, and the directory caps each
-preview.
+The home page is a magazine cover for the newest essay, a Continue / Latest
+bar backed by `localStorage`, a three-essay Start Here strip, search, then a
+numbered directory of series. `/series` lists every part. `/shelf` holds the
+favorites and Up Next lists. `/about` is the author page.
 
 The article HTML in `posts/` is an input, not a served page: the generator reads
 the `.prose` block and the app supplies all chrome. The old per-post `<head>`,

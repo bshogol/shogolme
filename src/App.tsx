@@ -2,17 +2,21 @@ import { useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Route, Routes, useLocation } from "react-router";
 import { SystemTheme } from "./lib/theme";
+import { About } from "./pages/About";
 import { Article } from "./pages/Article";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Series } from "./pages/Series";
 import { SeriesIndex } from "./pages/SeriesIndex";
+import { Shelf } from "./pages/Shelf";
 
 import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/home.css";
 import "./styles/wiki.css";
+import "./styles/shelf.css";
+import "./styles/about.css";
 import "./styles/code.css";
 
 export function App() {
@@ -27,6 +31,8 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/series" element={<SeriesIndex />} />
         <Route path="/series/:slug" element={<Series />} />
+        <Route path="/shelf" element={<Shelf />} />
+        <Route path="/about" element={<About />} />
         <Route path="/posts/:series/:file" element={<Article />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
