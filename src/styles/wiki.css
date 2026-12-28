@@ -254,7 +254,8 @@
 .prose > table,
 .prose > .code-panel,
 .prose > .callout,
-.prose > pre {
+.prose > pre,
+.prose > .shot-grid {
   max-width: none;
 }
 
@@ -452,6 +453,56 @@
 .prose .callout p {
   margin: 0;
   color: var(--d-ink);
+}
+
+/* ---- screenshots ------------------------------------------------------- */
+/* Real captures. Hairline border on the docs ramp so light and dark both hold. */
+
+.prose .shot {
+  margin: 32px 0;
+}
+
+.prose .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--d-border);
+  background: var(--d-muted);
+}
+
+.prose .shot figcaption {
+  margin-top: 10px;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--d-ink-muted);
+}
+
+.prose .shot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+  margin: 32px 0;
+}
+
+.prose .shot-grid .shot {
+  margin: 0;
+}
+
+.prose .shot--portrait img {
+  width: min(100%, 270px);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .prose .shot-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .prose .shot--portrait img {
+    width: min(100%, 280px);
+  }
 }
 
 /* ---- diagrams ---------------------------------------------------------- */

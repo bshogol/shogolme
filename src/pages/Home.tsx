@@ -14,6 +14,8 @@ const START_HERE = [
   { key: "tokens-to-agents/01-the-big-picture", kicker: "AI" },
   { key: "advanced-go-patterns/01-functional-options", kicker: "Go" },
   { key: "ancient-answers/17-the-chinese-room", kicker: "Philosophy" },
+  { key: "shojey/01-a-player-in-the-bar", kicker: "Music" },
+  { key: "supz-games/01-one-character-every-world", kicker: "Games" },
 ] as const;
 
 export function Home() {
@@ -50,11 +52,13 @@ export function Home() {
             <p className="cover-label mono">BORIS SHOGOL · PERSONAL SITE</p>
             <h1 id="cover-title">Writing, side projects, and the things I keep coming back to.</h1>
             <p className="cover-deck">
-              Welcome to my corner of the internet. I write long-form series on AI systems, Go, and philosophy, build
-              small projects like shojey and supz.games, and keep a curated shelf of favorite books, movies, TV, and
-              anime.
+              Welcome to my corner of the internet. I write long-form series on AI systems, Go, philosophy, and the
+              projects I ship — including shojey and supz.games — and keep a curated shelf of favorite books, movies,
+              TV, and anime.
             </p>
-            <p className="byline mono">{totals.articles} long-form articles across AI, Go &amp; philosophy</p>
+            <p className="byline mono">
+              {totals.articles} long-form articles across {totals.series} series
+            </p>
             <div className="cover-actions">
               <Link className="btn-ink mono" to="/about">
                 ABOUT &amp; PROJECTS →
@@ -65,8 +69,8 @@ export function Home() {
             </div>
           </article>
 
-          <aside className="cover-rail" aria-label="The three series">
-            <p className="rail-head mono">The three series</p>
+          <aside className="cover-rail" aria-label={`${totals.series} series`}>
+            <p className="rail-head mono">The {totals.series} series</p>
             {series.map((item) => {
               const parts = partsOf(item.slug);
               const first = parts[0];
@@ -110,7 +114,9 @@ export function Home() {
         <section className="start-here" aria-labelledby="start-here-heading">
           <div className="sec-banner">
             <h2 id="start-here-heading">Start here</h2>
-            <span className="mono sec-banner-meta">Three essays, one from each series</span>
+            <span className="mono sec-banner-meta">
+              {START_HERE.length} essays, one from each series
+            </span>
           </div>
           <div className="start-grid">
             {START_HERE.map((item) => {

@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="foot-in">
         <div className="foot-brand">
           <p className="foot-name">SHOGOL</p>
-          <p className="foot-tag">Long-form series on AI, Go, and philosophy by Boris Shogol.</p>
+          <p className="foot-tag">Long-form series by Boris Shogol on AI, Go, philosophy, and the projects he ships.</p>
         </div>
 
         <nav className="foot-links" aria-label="Series">

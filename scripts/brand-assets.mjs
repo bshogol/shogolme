@@ -85,7 +85,7 @@ await mark(180, resolve(publicDir, "apple-touch-icon.png"));
 await writePng(
   cardSvg({
     kicker: "The personal journal",
-    title: "Long-form series on AI, Go, and philosophy",
+    title: "Long-form series by Boris Shogol",
     footer: "Boris Shogol · shogol.me",
   }),
   resolve(publicDir, "og.png"),

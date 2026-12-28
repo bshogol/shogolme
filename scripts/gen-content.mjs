@@ -48,6 +48,8 @@ const LANG_LABEL = {
 const LANG_SUBSET = {
   "advanced-go-patterns": ["go", "bash", "json", "yaml"],
   "tokens-to-agents": ["python", "json", "bash", "javascript", "yaml", "go"],
+  shojey: ["bash", "json"],
+  "supz-games": ["typescript", "javascript", "json", "bash", "sql", "go"],
 };
 
 const COPY_ICON =

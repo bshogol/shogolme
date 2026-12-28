@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>A Player in the Bar — Shogol</title>
+<meta name="description" content="A tiny Omarchy shell widget that plays SomaFM, Radio Paradise, Radio Browser, Audius, and ccMixter through mpv — with no API keys." />
+</head>
+<body>
+
+<article class="article">
+  <div class="post-meta"><span class="date">DEC 28, 2026</span><span><b>PART 01 / 01</b></span><span>8 MIN READ</span><span>OVERVIEW</span></div>
+  <h1 class="post-title">A Player in the Bar</h1>
+  <p class="post-dek">A tiny Omarchy shell widget that plays SomaFM, Radio Paradise, Radio Browser, Audius, and ccMixter through mpv — with no API keys.</p>
+
+  <div class="prose">
+    <p>Most desktop music players want an account. Then they want a library. Then they want you to live inside their window. Shojey wants a slot in the Omarchy shell bar, a background <code>mpv</code>, and five sources that do not ask for an API key.</p>
+
+    <p>The plugin identifies itself as <code>boris.shojey</code>, version 0.3.0, kind <code>bar-widget</code>, default section right. It is a music player, not a catalog app. Left click opens the now-playing card. Right click plays or pauses. Middle click stops. Scrolling changes volume. The card is where browsing, favorites, recent plays, and search happen. You do not leave the bar to find a station.</p>
+
+    <p>The source is public and MIT-licensed: <a href="https://github.com/bshogol/shojey">github.com/bshogol/shojey</a>. Install is one line:</p>
+
+    <pre data-lang="Bash"><code>omarchy plugin add https://github.com/bshogol/shojey --enable</code></pre>
+
+    <h2>Five sources, zero keys</h2>
+
+    <p>Every source Shojey talks to is reachable without registering an application.</p>
+    <ul>
+      <li><strong>SomaFM</strong> — curated, ad-free radio. The README says about 45 channels; the browser screenshot shows 46 results. The count moves. The point is a short, human list, not a directory of the internet.</li>
+      <li><strong>Radio Paradise</strong> — seven ad-free channels, with cover art for the song on air.</li>
+      <li><strong>Radio Browser</strong> — about 50,000 community-listed internet radio stations, searchable by name, tag, or country.</li>
+      <li><strong>Audius</strong> — on-demand tracks, trending and search.</li>
+      <li><strong>ccMixter</strong> — Creative Commons tracks and remixes, editor’s picks and search.</li>
+    </ul>
+
+    <p>Audius and ccMixter results form a playlist, so previous and next mean something. Source lists are cached for ten minutes. If a refresh fails, the last cached copy stays on screen. A radio widget that goes blank because a CDN hiccuped is a widget you stop trusting.</p>
+
+    <div class="shot-grid">
+      <figure class="shot shot--portrait">
+        <img src="/posts/shojey/shojey-card.png" alt="Shojey now-playing card for an Audius lo-fi mix, with playback controls, a waveform seek bar, and volume" width="540" height="440" />
+        <figcaption>The now-playing card. Artwork, source, transport, favorite, sleep timer, waveform seek bar, volume.</figcaption>
+      </figure>
+      <figure class="shot shot--portrait">
+        <img src="/posts/shojey/shojey-browse.png" alt="Shojey card expanded to show the five source buttons, Recent plays, and Heard on air" width="540" height="916" />
+        <figcaption>Browse, still inside the same card. Five sources, Recent, and Heard on air.</figcaption>
+      </figure>
+      <figure class="shot shot--portrait">
+        <img src="/posts/shojey/shojey-somafm.png" alt="Shojey SomaFM channel browser with a filter field and a list of ambient and electronic stations" width="540" height="700" />
+        <figcaption>SomaFM, filtered in place. The result count is whatever the source returned that day.</figcaption>
+      </figure>
+      <figure class="shot shot--portrait">
+        <img src="/posts/shojey/shojey-audius.png" alt="Shojey Audius trending tracks with search and cover art" width="540" height="700" />
+        <figcaption>Audius trending, with search. Picking a track starts a playlist, not a one-shot.</figcaption>
+      </figure>
+    </div>
+
+    <h2>What the card actually holds</h2>
+
+    <p>The now-playing card shows artwork, track and source, playback controls, favorite, sleep timer, a live marker or track position, and volume. Tracks get a seek bar with a waveform behind it — recent loudness of Shojey’s own stream, not a decorative graphic. You can drag, click, scroll, or type a time to seek.</p>
+
+    <p>“Heard on air” logs songs announced by live stations. Picking one copies its title to the clipboard. That is a small feature and a correct one: radio metadata is useful for about four seconds, and then you want the name somewhere you can paste it.</p>
+
+    <p>Sleep timer: 15, 30, or 60 minutes, or off. Player volume is independent of system volume and persists. The player can resume the last item, reconnect after short network drops, and offer Retry after a failure. Keyboard shortcuts exist. The card can be bound to a key with <code>omarchy-shell shell summon boris.shojey</code>.</p>
+
+    <h2>The architecture is deliberately boring</h2>
+
+    <p>The UI is QML — Qt Quick and Quickshell — plus Omarchy’s <code>qs.Commons</code> and <code>qs.Ui</code>. <code>BarWidget.qml</code> is the bar entry point. <code>EntryRow.qml</code> renders list entries. That is the whole visual surface.</p>
+
+    <p>The player and CLI live in <code>bin/shojey</code>, a Bash script. It starts a single background <code>mpv</code> process and controls it through an mpv IPC Unix socket using <code>socat</code>. Source APIs are <code>curl</code> and <code>jq</code>. There is no second media engine hiding behind the widget.</p>
+
+    <p>The system <code>mpv-mpris</code> script exposes mpv over MPRIS, so Omarchy’s media keys, on-screen display, and media widget control playback. The widget identifies its own mpv instance by name, so another mpv player on the same machine does not take over the card. That detail is easy to skip and expensive to skip: MPRIS is a bus, and a bus with two players on it will happily show you the wrong song.</p>
+
+    <p>The QML widget watches state files, runs the CLI for source lists, and reads MPRIS state. The waveform comes from a Quickshell PipeWire peak monitor on Shojey’s stream. Runtime state lives in <code>$XDG_RUNTIME_DIR/shojey/</code>. Persistent state — <code>recent.json</code>, <code>favorites.json</code>, <code>history.json</code>, <code>volume</code> — lives in <code>$XDG_STATE_HOME/shojey/</code>. Cache lives in <code>$XDG_CACHE_HOME/shojey/</code>.</p>
+
+    <p>Runtime requirements are the tools the script already assumes: <code>mpv</code>, <code>mpv-mpris</code>, <code>socat</code>, <code>jq</code>, <code>curl</code>, <code>wl-clipboard</code>, and Omarchy’s <code>omarchy-menu-select</code> and <code>omarchy-menu-input</code>.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Shojey architecture: the QML bar widget talks to a Bash CLI, which controls a single mpv process over IPC; mpv-mpris exposes playback; a PipeWire peak monitor draws the waveform">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">Bar widget, one mpv, five sources</text>
+
+        <g class="pop"><rect class="dgm-box-accent" x="40" y="56" width="200" height="64" rx="11"/><text class="dgm-accent" x="140" y="84" text-anchor="middle" font-size="14" font-weight="700">QML widget</text><text class="dgm-muted" x="140" y="104" text-anchor="middle" font-size="11">Quickshell · bar card</text></g>
+        <path class="dgm-flow draw" pathLength="1" d="M240 88 H300" />
+        <path class="dgm-arrow pop d2" d="M292 81 L306 88 L292 95 Z" />
+        <g class="pop d2"><rect class="dgm-box" x="308" y="56" width="180" height="64" rx="11"/><text class="dgm-ink" x="398" y="84" text-anchor="middle" font-size="14" font-weight="600">bin/shojey</text><text class="dgm-muted" x="398" y="104" text-anchor="middle" font-size="11">Bash · curl · jq</text></g>
+        <path class="dgm-flow draw d2" pathLength="1" d="M488 88 H548" />
+        <path class="dgm-arrow pop d3" d="M540 81 L554 88 L540 95 Z" />
+        <g class="pop d3"><rect class="dgm-box" x="556" y="56" width="124" height="64" rx="11"/><text class="dgm-ink" x="618" y="84" text-anchor="middle" font-size="14" font-weight="600">sources</text><text class="dgm-muted" x="618" y="104" text-anchor="middle" font-size="11">no API keys</text></g>
+
+        <path class="dgm-flow draw d3" pathLength="1" d="M398 120 V168" />
+        <path class="dgm-arrow pop d4" d="M391 160 L398 174 L405 160 Z" />
+        <g class="pop d4"><rect class="dgm-box" x="278" y="176" width="240" height="64" rx="11"/><text class="dgm-ink" x="398" y="204" text-anchor="middle" font-size="14" font-weight="600">mpv · IPC socket</text><text class="dgm-muted" x="398" y="224" text-anchor="middle" font-size="11">one background process · socat</text></g>
+
+        <path class="dgm-flow draw d4" pathLength="1" d="M278 208 H200" />
+        <path class="dgm-arrow pop d5" d="M208 201 L194 208 L208 215 Z" />
+        <g class="pop d5"><rect class="dgm-box" x="40" y="176" width="152" height="64" rx="11"/><text class="dgm-ink" x="116" y="204" text-anchor="middle" font-size="14" font-weight="600">mpv-mpris</text><text class="dgm-muted" x="116" y="224" text-anchor="middle" font-size="11">media keys · OSD</text></g>
+
+        <path class="dgm-flow draw d4" pathLength="1" d="M518 208 H556" />
+        <path class="dgm-arrow pop d5" d="M548 201 L562 208 L548 215 Z" />
+        <g class="pop d5"><rect class="dgm-box-accent" x="564" y="176" width="116" height="64" rx="11"/><text class="dgm-accent" x="622" y="204" text-anchor="middle" font-size="13" font-weight="700">PipeWire</text><text class="dgm-muted" x="622" y="224" text-anchor="middle" font-size="11">peak monitor</text></g>
+
+        <text class="dgm-muted" x="360" y="280" text-anchor="middle" font-size="12">State files sit between the widget and the CLI.</text>
+        <text class="dgm-muted" x="360" y="300" text-anchor="middle" font-size="12">The waveform is Shojey’s own stream, not a decoration.</text>
+        <text class="dgm-muted" x="360" y="332" text-anchor="middle" font-size="12">Another mpv on the bus does not own this card.</text>
+      </svg>
+      <figcaption>The widget never becomes the player. mpv plays; the card watches and asks</figcaption>
+    </figure>
+
+    <h2>Why keep it this small</h2>
+
+    <p>A bar widget that grows a library manager, an account system, and a recommendation feed is no longer a bar widget. Shojey’s constraint is the interesting part: five sources, one process, one card, no keys. Later parts can take the IPC protocol, the cache, the MPRIS identity check, and the waveform apart. Part 1 only has to make the shape obvious.</p>
+
+    <p>If you already run Omarchy, install it and leave a SomaFM channel on for an afternoon. If the card stays out of the way and the media keys still work, the design held. If you find yourself opening a browser tab to change the station, it did not.</p>
+
+    <div class="callout">
+      <div class="k">The takeaway</div>
+      <p>Shojey is <code>boris.shojey</code> v0.3.0, a bar-widget music player for the Omarchy shell. It plays SomaFM, Radio Paradise, Radio Browser, Audius, and ccMixter with no API keys. QML draws the card; a Bash CLI drives one <code>mpv</code> over IPC; <code>mpv-mpris</code> puts playback on the desktop bus; PipeWire draws the waveform. Install with <code>omarchy plugin add https://github.com/bshogol/shojey --enable</code>.</p>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>

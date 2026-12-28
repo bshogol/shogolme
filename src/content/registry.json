@@ -20,6 +20,20 @@
       "title": "Ancient Answers",
       "tag": "PHIL",
       "blurb": "The arguments that outlived their authors — Socratic refutation, Aristotle's causes, the Stoic recipe, and the questions still open twenty-four centuries later. Argument-first, with diagrams."
+    },
+    {
+      "slug": "shojey",
+      "order": 4,
+      "title": "Shojey",
+      "tag": "MUSIC",
+      "blurb": "A tiny music player for the Omarchy shell — SomaFM, Radio Paradise, Radio Browser, Audius, and ccMixter through mpv, with no API keys. Build notes from the widget, the CLI, and the stream."
+    },
+    {
+      "slug": "supz-games",
+      "order": 5,
+      "title": "Supz.games",
+      "tag": "GAMES",
+      "blurb": "One character, every world: a browser platform of retro games sharing one fighter, one level, and one pack. Design notes from the lobby, the kit, and the engine."
     }
   ],
   "posts": [
@@ -445,6 +459,24 @@
       "title": "Mary's Room & the Knowledge Argument",
       "dek": "Physical completeness is not knowledge-completeness. Jackson's thought experiment is a third cut, not a restatement of the hard problem.",
       "file": "18-marys-room"
+    },
+    {
+      "series": "shojey",
+      "part": 1,
+      "date": "2026-12-28",
+      "category": "Overview",
+      "title": "A Player in the Bar",
+      "dek": "A tiny Omarchy shell widget that plays SomaFM, Radio Paradise, Radio Browser, Audius, and ccMixter through mpv — with no API keys.",
+      "file": "01-a-player-in-the-bar"
+    },
+    {
+      "series": "supz-games",
+      "part": 1,
+      "date": "2026-12-28",
+      "category": "Overview",
+      "title": "One Character, Every World",
+      "dek": "Thirty-three browser games, one fighter, and the architecture that keeps the character intact across worlds.",
+      "file": "01-one-character-every-world"
     }
   ]
 }

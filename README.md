@@ -32,10 +32,11 @@ src/content/shelf.json        Favorites and Up Next for `/shelf`
 public/shelf/                 Local 2:3 cover thumbnails (WebP, with SVG fallbacks)
 ```
 
-The home page is a personal-site cover with the three series on the right, a
-Continue / Latest bar backed by `localStorage`, a three-essay Start Here strip,
-search, then a numbered directory of series. `/series` lists every part. `/shelf`
-holds the favorites and Up Next lists. `/about` is the author page.
+The home page is a personal-site cover with the series on the right, a
+Continue / Latest bar backed by `localStorage`, a Start Here strip with one
+essay from each series, search, then a numbered directory of series. `/series`
+lists every part. `/shelf` holds the favorites and Up Next lists. `/about` is
+the author page.
 
 The article HTML in `posts/` is an input, not a served page: the generator reads
 the `.prose` block and the app supplies all chrome. The old per-post `<head>`,
