@@ -44,58 +44,56 @@ export function Home() {
     <div className="home-shell">
       <SiteHeader />
       <main className="home" id="content">
-        {newest && (
-          <section className="cover" aria-labelledby="cover-title">
-            <div className="cover-ambient" aria-hidden="true" />
-            <article className="cover-feature">
-              <p className="cover-label mono">
-                Cover essay · {newest.seriesTitle}, part {newest.part}
-              </p>
-              <h1 id="cover-title">{newest.title}</h1>
-              <p className="cover-deck">{newest.dek}</p>
-              <p className="byline mono">
-                By Boris Shogol · {totals.articles} long-form articles across AI, Go &amp; philosophy
-              </p>
-              <div className="cover-actions">
-                <Link className="btn-ink mono" to={articlePath(newest)}>
-                  Read latest essay →
-                </Link>
-                <Link className="btn-accent mono" to="/shelf">
-                  Open the shelf
-                </Link>
-              </div>
-            </article>
+        <section className="cover" aria-labelledby="cover-title">
+          <div className="cover-ambient" aria-hidden="true" />
+          <article className="cover-feature">
+            <p className="cover-label mono">BORIS SHOGOL · PERSONAL SITE</p>
+            <h1 id="cover-title">Writing, side projects, and the things I keep coming back to.</h1>
+            <p className="cover-deck">
+              Welcome to my corner of the internet. I write long-form series on AI systems, Go, and philosophy, build
+              small projects like shojey and supz.games, and keep a curated shelf of favorite books, movies, TV, and
+              anime.
+            </p>
+            <p className="byline mono">{totals.articles} long-form articles across AI, Go &amp; philosophy</p>
+            <div className="cover-actions">
+              <Link className="btn-ink mono" to="/about">
+                ABOUT &amp; PROJECTS →
+              </Link>
+              <Link className="btn-accent mono" to="/shelf">
+                OPEN THE SHELF
+              </Link>
+            </div>
+          </article>
 
-            <aside className="cover-rail" aria-label="The three series">
-              <p className="rail-head mono">The three series</p>
-              {series.map((item) => {
-                const parts = partsOf(item.slug);
-                const first = parts[0];
-                return (
-                  <div className="rail-item" key={item.slug}>
-                    <p className="rail-item-meta mono">
-                      <span>
-                        {pad2(item.order)} · {item.tag}
-                      </span>
-                      <span>
-                        {parts.length} {parts.length === 1 ? "part" : "parts"}
-                      </span>
-                    </p>
-                    <h2>
-                      <Link to={`/series/${item.slug}`}>{item.title}</Link>
-                    </h2>
-                    <p>{item.blurb}</p>
-                    {first && (
-                      <Link className="mono rail-start" to={articlePath(first)}>
-                        Start part 1 →
-                      </Link>
-                    )}
-                  </div>
-                );
-              })}
-            </aside>
-          </section>
-        )}
+          <aside className="cover-rail" aria-label="The three series">
+            <p className="rail-head mono">The three series</p>
+            {series.map((item) => {
+              const parts = partsOf(item.slug);
+              const first = parts[0];
+              return (
+                <div className="rail-item" key={item.slug}>
+                  <p className="rail-item-meta mono">
+                    <span>
+                      {pad2(item.order)} · {item.tag}
+                    </span>
+                    <span>
+                      {parts.length} {parts.length === 1 ? "part" : "parts"}
+                    </span>
+                  </p>
+                  <h2>
+                    <Link to={`/series/${item.slug}`}>{item.title}</Link>
+                  </h2>
+                  <p>{item.blurb}</p>
+                  {first && (
+                    <Link className="mono rail-start" to={articlePath(first)}>
+                      Start part 1 →
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </aside>
+        </section>
 
         {reading && (
           <Link to={articlePath(reading)} className="continue-link">

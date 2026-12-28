@@ -72,12 +72,17 @@
   margin-bottom: 18px;
 }
 
+.cover-feature h1 {
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  line-height: 1.08;
+}
+
 .cover-deck {
   font-family: var(--font-serif);
   font-size: 19px;
   line-height: 1.5;
   color: var(--text-2);
-  max-width: 48ch;
+  max-width: 56ch;
   margin-bottom: 22px;
 }
 
@@ -581,6 +586,23 @@
 }
 
 @media (max-width: 640px) {
+  .cover-feature {
+    padding: 26px 0 28px;
+  }
+  .cover-feature h1 {
+    font-size: clamp(1.95rem, 8.4vw, 2.35rem);
+  }
+  .cover-deck {
+    font-size: 17px;
+    max-width: none;
+  }
+  .cover-actions {
+    gap: 10px;
+  }
+  .cover-actions .btn-ink,
+  .cover-actions .btn-accent {
+    flex: 1 1 100%;
+  }
   .continue-link {
     grid-template-columns: 1fr;
     gap: 8px;
