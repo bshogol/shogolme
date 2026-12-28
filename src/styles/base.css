@@ -232,11 +232,36 @@ kbd {
 }
 
 .mast-search,
-.mast-menu {
+.mast-menu,
+.theme-toggle {
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
   font-weight: inherit;
+}
+
+.theme-toggle {
+  min-height: 44px;
+  padding: 0 4px;
+  color: inherit;
+}
+
+.theme-when-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-when-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-when-dark {
+  display: inline;
+}
+
+.drawer-theme {
+  align-self: flex-start;
+  border: 1px solid var(--ink);
+  padding: 0 14px;
 }
 
 .mast-menu {
@@ -611,7 +636,9 @@ kbd {
   .sticky-nav {
     display: none;
   }
-  .mast-search {
+  .mast-search,
+  .mast-theme,
+  .sticky-theme {
     min-width: 44px;
     min-height: 44px;
   }

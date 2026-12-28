@@ -19,11 +19,19 @@
     <link rel="preload" href="/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      /* Theme before paint. The OS decides — there is no stored preference. */
+      /* Theme before paint. A stored choice wins; otherwise the OS decides. */
       (function () {
         try {
+          var stored = null;
+          try {
+            stored = localStorage.getItem("shogol-theme");
+          } catch (e) {}
           var theme =
-            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
           var root = document.documentElement;
           root.setAttribute("data-theme", theme);
           root.style.colorScheme = theme;

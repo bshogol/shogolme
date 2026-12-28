@@ -57,21 +57,21 @@ function typographicSvg(item) {
   const title = lines
     .map(
       (line, index) =>
-        `<text x="200" y="${startY + index * 36}" text-anchor="middle" fill="#f7f3eb" font-family="Georgia, 'Times New Roman', serif" font-size="28">${escapeXml(line)}</text>`,
+        `<text x="200" y="${startY + index * 36}" text-anchor="middle" fill="#121110" font-family="Georgia, 'Times New Roman', serif" font-size="28">${escapeXml(line)}</text>`,
     )
     .join("");
   const cat = item.category === "tv" ? "TV SERIES" : item.category.toUpperCase();
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
-  <rect width="400" height="600" fill="#121110"/>
+  <rect width="400" height="600" fill="#f7f3eb"/>
   <rect x="18" y="18" width="364" height="564" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-  <rect x="26" y="26" width="348" height="548" fill="none" stroke="#d4cdc0" stroke-width="1"/>
-  <text x="200" y="78" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="3">${escapeXml(cat)}</text>
+  <rect x="26" y="26" width="348" height="548" fill="none" stroke="#121110" stroke-width="1"/>
+  <text x="200" y="78" text-anchor="middle" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="3">${escapeXml(cat)}</text>
   <line x1="80" y1="98" x2="320" y2="98" stroke="#d4cdc0" stroke-width="1"/>
   ${title}
   <line x1="80" y1="500" x2="320" y2="500" stroke="#d4cdc0" stroke-width="1"/>
-  <text x="200" y="532" text-anchor="middle" fill="#d4cdc0" font-family="ui-monospace, Menlo, monospace" font-size="12">${escapeXml(item.creator)}</text>
-  <text x="200" y="556" text-anchor="middle" fill="#60a5fa" font-family="Georgia, serif" font-size="14" letter-spacing="4">SHOGOL</text>
+  <text x="200" y="532" text-anchor="middle" fill="#4a4640" font-family="ui-monospace, Menlo, monospace" font-size="12">${escapeXml(item.creator)}</text>
+  <text x="200" y="556" text-anchor="middle" fill="#1d4ed8" font-family="Georgia, serif" font-size="14" letter-spacing="4">SHOGOL</text>
 </svg>
 `;
 }
@@ -230,7 +230,7 @@ async function writeCover(item, buffer) {
     info.ratio > 0.85
       ? info.image.resize(400, 600, {
           fit: "contain",
-          background: { r: 18, g: 17, b: 16, alpha: 1 },
+          background: { r: 242, g: 237, b: 226, alpha: 1 },
         })
       : info.image.resize(400, 600, { fit: "cover", position: "centre" });
   await pipeline.webp({ quality: 78 }).toFile(resolve(outDir, `${item.id}.webp`));

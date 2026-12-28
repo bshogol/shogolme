@@ -522,7 +522,8 @@
   width: min(1100px, 100%);
   max-height: calc(100dvh - 96px);
   overflow: auto;
-  background: var(--paper);
+  background: var(--d-muted);
+  color: var(--d-ink);
   padding: 16px;
 }
 
@@ -592,6 +593,20 @@
 
 .diagram svg text {
   font-family: var(--font-sans);
+}
+
+.diagram svg text:not([class]) {
+  fill: var(--d-ink-strong);
+}
+
+[data-theme="dark"] .dgm-box,
+[data-theme="dark"] .dgm-line {
+  stroke: #d4cdc0;
+}
+
+[data-theme="dark"] .dgm-muted,
+[data-theme="dark"] .dgm-label {
+  fill: #d4cdc0;
 }
 
 /* Armed by the component before paint, released on intersection — the server

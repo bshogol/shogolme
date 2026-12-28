@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router";
 import { pad2, series, totals } from "../lib/content";
 import { GITHUB_URL, RSS_PATH, X_URL } from "../lib/links";
 import { SearchPalette } from "./SearchPalette";
+import { ThemeToggle } from "./ThemeToggle";
 
 /** Full double-ruled masthead at rest; a slim sticky bar after it scrolls away. */
 export function SiteHeader() {
@@ -77,6 +78,7 @@ export function SiteHeader() {
             <button type="button" className="mast-search" onClick={() => setSearchOpen(true)}>
               Search
             </button>
+            <ThemeToggle className="mast-theme" />
             <button
               type="button"
               className="mast-menu"
@@ -102,6 +104,7 @@ export function SiteHeader() {
             <NavLink to="/about">About</NavLink>
           </nav>
           <div className="sticky-actions">
+            <ThemeToggle className="sticky-theme" />
             <button
               type="button"
               className="search-trigger"
@@ -161,6 +164,7 @@ export function SiteHeader() {
                 </Link>
               ))}
             </nav>
+            <ThemeToggle className="drawer-theme" />
             <div className="site-drawer-follow mono">
               <a href={X_URL} rel="noreferrer">
                 X

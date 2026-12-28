@@ -5,14 +5,15 @@ blog feed. React + TypeScript on Vite, prerendered to static HTML at build time.
 
 Design language: **blue-accent Bold Magazine**. Warm ivory paper (`#f7f3eb`),
 deep ink (`#121110`), and editorial cobalt (`#1d4ed8` / `#2563eb`). The home
-page is an asymmetric cover; `/shelf` carries the dark All-Time Top Two spread.
+page is an asymmetric cover; `/shelf` carries the All-Time Top Two spread on
+warm paper in light mode and ink in dark mode.
 Article pages keep a comfortable reading column, with a sticky “On this page”
 outline on desktop and a contents bar on small screens. Ambient cover motion
 respects `prefers-reduced-motion`.
 
-Theme is system-only: `prefers-color-scheme` decides, there is no toggle and no
-stored preference. It is painted before first paint, so no flash, and it follows
-the OS switching while the page is open.
+Theme follows a stored Light/Dark choice when one exists, otherwise
+`prefers-color-scheme`. The choice is painted before first paint, so there is no
+flash, and the masthead and mobile drawer both expose the toggle.
 
 ## Structure
 
