@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The Harness Has an Expiration Date — Shogol</title>
+<meta name="description" content="Every harness patch records a model failure. Many of those failures expire within a generation or two." />
+</head>
+<body>
+
+<article class="article">
+  <div class="post-meta"><span class="date">DEC 28, 2026</span><span><b>PART 16 / 18</b></span><span>9 MIN READ</span><span>HARNESS</span></div>
+  <h1 class="post-title">The Harness Has an Expiration Date</h1>
+  <p class="post-dek">Every harness patch records a model failure. Many of those failures expire within a generation or two.</p>
+
+  <div class="prose">
+    <p>Part 15 closed the original run of this series in June. It ended on a claim that still holds: the harness matters as much as the model. What the six months since have changed is the job. Harness engineering used to mean learning how to build the wrapper around a stateless model — context assembly, instructions, parsing, rules, the loop. It now means knowing which pieces of that wrapper have expired.</p>
+
+    <p>On July 24, Anthropic published <a href="https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/">The New Rules of Context Engineering for Claude 5-Generation Models</a>. The headline fact is easy to misread as a prompt-engineering trick. They removed over 80% of Claude Code's system prompt for Claude Opus 5 and Fable 5, with no measurable loss on its coding evaluations. The prompt was not decoration. It was a geological record of past model failures: reminders the model used to need, procedures it used to skip, warnings written after a bad run. Almost nobody goes back to check whether each of those failures still happens.</p>
+
+    <p>That is the new discipline. A harness is a pile of assumptions about what the model could not do. Models improve. The assumptions do not update themselves. If you keep adding and never delete, you are not making the system safer. You are making it older.</p>
+
+    <h2>A harness is a record of past failures</h2>
+
+    <p>Post #10 described the harness as the body around a brain in a jar: senses, memory, reflexes, rules, the loop. That picture is still right. What it left implicit is that most of those parts were added after something went wrong. The model skipped a step, so someone wrote the step into the system prompt. The model called a dangerous tool, so someone added a confirmation. The model lost the plot on a long task, so someone split the work across specialized subagents.</p>
+
+    <p>Each of those patches was rational at the time. The trouble is that a patch does not carry an expiry date. It sits in the prompt, the workflow, or the orchestration graph long after the model has learned to do the thing the patch was compensating for. Lance Martin, writing on X in December, called the accumulated expired scaffolding <a href="https://x.com/RLanceMartin/status/2130379022727324044">"structural debt"</a>. The phrase is useful because it names the cost correctly. Debt is not the original loan. Debt is the interest you keep paying after the original problem is gone.</p>
+
+    <p>Structural debt shows up as tokens, latency, and rigidity. A reminder the model no longer needs still occupies context. A fixed workflow still blocks a shorter path the model could now take. A mandatory reviewer still runs on every call. None of that is free, and none of it is automatically buying accuracy.</p>
+
+    <h2>Two buckets: model help and hard boundaries</h2>
+
+    <p>The practical cut is to sort every harness component into one of two buckets.</p>
+
+    <p><strong>Model help</strong> is anything whose job is to compensate for a current model weakness. Step-by-step instructions. Repeated reminders. Fixed subagent roles. A reviewer on every tool call. These exist because the model, at some earlier date, could not be trusted to do the thing unaided. They expire as models improve. Not all at once, and not on every model, but they are candidates for deletion.</p>
+
+    <p><strong>Hard boundaries</strong> are anything whose job is to constrain what the system is allowed to do, regardless of how capable the model becomes. Permissions. Approvals. Sandboxes. Final acceptance checks. These stay. A stronger model is a better reason to keep them, because a stronger model can do more damage if the boundary is only a suggestion in the prompt.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 468" role="img" aria-label="Two-column split: model help that expires across generations, and hard boundaries that stay">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">Sort the harness before you add another patch</text>
+
+        <g class="pop">
+          <rect class="dgm-box" x="28" y="52" width="320" height="352" rx="12"/>
+          <text class="dgm-label" x="188" y="80" text-anchor="middle" font-size="11" letter-spacing="1.2">MODEL HELP</text>
+          <text class="dgm-ink" x="188" y="104" text-anchor="middle" font-size="16" font-weight="700">Expires</text>
+          <text class="dgm-muted" x="188" y="126" text-anchor="middle" font-size="12">compensates for a current weakness</text>
+        </g>
+        <g class="pop d2">
+          <rect class="dgm-box" x="52" y="148" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="188" y="173" text-anchor="middle" font-size="13">step-by-step instructions</text>
+        </g>
+        <g class="pop d2">
+          <rect class="dgm-box" x="52" y="198" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="188" y="223" text-anchor="middle" font-size="13">repeated reminders</text>
+        </g>
+        <g class="pop d3">
+          <rect class="dgm-box" x="52" y="248" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="188" y="273" text-anchor="middle" font-size="13">fixed subagent roles</text>
+        </g>
+        <g class="pop d3">
+          <rect class="dgm-box" x="52" y="298" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="188" y="323" text-anchor="middle" font-size="13">per-call reviewers</text>
+        </g>
+        <text class="dgm-muted" x="188" y="368" text-anchor="middle" font-size="12">thin this column as models improve</text>
+        <text class="dgm-muted" x="188" y="388" text-anchor="middle" font-size="12">keep only what the evals still need</text>
+
+        <g class="pop d2">
+          <rect class="dgm-box-accent" x="372" y="52" width="320" height="352" rx="12"/>
+          <text class="dgm-label" x="532" y="80" text-anchor="middle" font-size="11" letter-spacing="1.2">HARD BOUNDARIES</text>
+          <text class="dgm-ink" x="532" y="104" text-anchor="middle" font-size="16" font-weight="700">Stays</text>
+          <text class="dgm-muted" x="532" y="126" text-anchor="middle" font-size="12">the model should not enforce these</text>
+        </g>
+        <g class="pop d3">
+          <rect class="dgm-box" x="396" y="148" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="532" y="173" text-anchor="middle" font-size="13">permissions</text>
+        </g>
+        <g class="pop d3">
+          <rect class="dgm-box" x="396" y="198" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="532" y="223" text-anchor="middle" font-size="13">approvals</text>
+        </g>
+        <g class="pop d4">
+          <rect class="dgm-box" x="396" y="248" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="532" y="273" text-anchor="middle" font-size="13">sandboxes</text>
+        </g>
+        <g class="pop d4">
+          <rect class="dgm-box" x="396" y="298" width="272" height="40" rx="8"/>
+          <text class="dgm-ink" x="532" y="323" text-anchor="middle" font-size="13">final acceptance checks</text>
+        </g>
+        <text class="dgm-muted" x="532" y="368" text-anchor="middle" font-size="12">capability is a reason to keep these</text>
+        <text class="dgm-muted" x="532" y="388" text-anchor="middle" font-size="12">they live outside the model's judgment</text>
+
+        <text class="dgm-muted" x="360" y="436" text-anchor="middle" font-size="12">across model generations, the left column thins; the right column holds</text>
+      </svg>
+      <figcaption>Model help expires. Hard boundaries stay. Mixing the two is how harnesses accumulate structural debt.</figcaption>
+    </figure>
+
+    <p>The buckets are not a moral distinction. They are a maintenance distinction. Model help is allowed to die. Hard boundaries are not allowed to be rewritten by the thing they constrain. Anthropic's December 8 note, <a href="https://claude.dev/blog/unhobbling-agent-harnesses/">Unhobbling agent harnesses</a>, makes the same cut from the other side: remove redundant checks, fixed workflows, and mandatory subagents, and still keep final checks, hard limits, and required approvals.</p>
+
+    <h2>The multi-agent case, revisited</h2>
+
+    <p>Post #13 argued that multiple agents earn their coordination and token costs when the work is wide and parallel, and that a single agent is usually the right call when the work is merely long. That argument has aged in a specific direction. A rigid team of specialized subagents was often model help wearing an architecture costume. The planner, the researcher, the coder, and the reviewer were roles written down because one model, in one context, used to lose the thread.</p>
+
+    <p>One strong model with general tools and on-demand skills now often beats that rigid team. The model can pick up a skill when the task needs it and put it down when it does not. A mandatory subagent cannot do that. It runs because the graph says it runs. Anthropic's unhobbling note is explicit about removing mandatory subagents for this reason. The coordination cost post #13 warned about is still real. What changed is how often the specialized team is still buying you something the model cannot now do alone.</p>
+
+    <p>Wide, parallel work is still a reason to split. A frozen org chart of subagents is often just expired model help.</p>
+
+    <h2>What the late-2026 numbers actually say</h2>
+
+    <p>The evidence this autumn is unusually consistent on one point: for frontier models, harness choices often move cost more than they move accuracy.</p>
+
+    <p>The July prompt cut is the cleanest example. Over 80% of the system prompt came out, and the coding evaluations did not move. That is a deletion result. It says the deleted text was no longer earning its keep.</p>
+
+    <p>The December unhobbling note reports a toy support-desk benchmark in which putting a reviewer on every tool call raised cost per ticket by about 89% without improving accuracy. A per-call reviewer is classic model help. If the model can already complete the ticket, the reviewer is a second bill for the same answer.</p>
+
+    <p>A November 9 paper, <a href="https://arxiv.org/abs/2611.12122">System Optimizations for Cost-Efficient Agent Harnesses</a> (arXiv:2611.12122), reports that accuracy depends mostly on the model, while harness choices show up more in cost, with reductions of up to 2.6x on the same model and task. Same model, same task, different harness, more than a twofold cost gap. That is structural debt measured in the only unit finance will notice.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 448" role="img" aria-label="Four verified late-2026 findings: over 80 percent prompt cut with no eval loss, 89 percent cost increase from per-call reviewers, up to 2.6 times cost reduction from harness optimizations, and a 15 to 30 point Terminal-Bench harness spread on open models">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">Harness evidence, late 2026 — different units, same lesson</text>
+
+        <g class="pop">
+          <rect class="dgm-box" x="28" y="52" width="320" height="168" rx="12"/>
+          <text class="dgm-label" x="48" y="78" font-size="11" letter-spacing="1">ANTHROPIC · JUL 24</text>
+          <text class="dgm-ink" x="188" y="128" text-anchor="middle" font-size="36" font-weight="700">&gt;80%</text>
+          <text class="dgm-ink" x="188" y="156" text-anchor="middle" font-size="13">of Claude Code's system prompt removed</text>
+          <text class="dgm-muted" x="188" y="178" text-anchor="middle" font-size="12">no measurable loss on coding evals</text>
+          <text class="dgm-muted" x="188" y="198" text-anchor="middle" font-size="12">Opus 5 and Fable 5</text>
+        </g>
+
+        <g class="pop d2">
+          <rect class="dgm-box" x="372" y="52" width="320" height="168" rx="12"/>
+          <text class="dgm-label" x="392" y="78" font-size="11" letter-spacing="1">ANTHROPIC · DEC 8</text>
+          <text class="dgm-ink" x="532" y="128" text-anchor="middle" font-size="36" font-weight="700">+89%</text>
+          <text class="dgm-ink" x="532" y="156" text-anchor="middle" font-size="13">cost per ticket, reviewer on every call</text>
+          <text class="dgm-muted" x="532" y="178" text-anchor="middle" font-size="12">no accuracy gain on the toy desk</text>
+          <text class="dgm-muted" x="532" y="198" text-anchor="middle" font-size="12">support-desk benchmark</text>
+        </g>
+
+        <g class="pop d3">
+          <rect class="dgm-box" x="28" y="236" width="320" height="168" rx="12"/>
+          <text class="dgm-label" x="48" y="262" font-size="11" letter-spacing="1">ARXIV:2611.12122 · NOV 9</text>
+          <text class="dgm-ink" x="188" y="312" text-anchor="middle" font-size="36" font-weight="700">2.6×</text>
+          <text class="dgm-ink" x="188" y="340" text-anchor="middle" font-size="13">cost reduction, same model and task</text>
+          <text class="dgm-muted" x="188" y="362" text-anchor="middle" font-size="12">accuracy tracked the model</text>
+          <text class="dgm-muted" x="188" y="382" text-anchor="middle" font-size="12">harness choices showed up as cost</text>
+        </g>
+
+        <g class="pop d4">
+          <rect class="dgm-box-accent" x="372" y="236" width="320" height="168" rx="12"/>
+          <text class="dgm-label" x="392" y="262" font-size="11" letter-spacing="1">CACHEIRO · DEC 23</text>
+          <text class="dgm-ink" x="532" y="312" text-anchor="middle" font-size="36" font-weight="700">15–30</text>
+          <text class="dgm-ink" x="532" y="340" text-anchor="middle" font-size="13">point Terminal-Bench 2.0 spread</text>
+          <text class="dgm-muted" x="532" y="362" text-anchor="middle" font-size="12">best vs worst harness, three open models</text>
+          <text class="dgm-muted" x="532" y="382" text-anchor="middle" font-size="12">limits and small incompatibilities</text>
+        </g>
+
+        <text class="dgm-muted" x="360" y="428" text-anchor="middle" font-size="12">frontier models can shrug off expired help; smaller models still pay for harness bugs</text>
+      </svg>
+      <figcaption>Four verified findings. The first three are about expired help and cost. The fourth is the counterpoint: open models still suffer when the harness is simply broken.</figcaption>
+    </figure>
+
+    <p>Javier Cacheiro's December 23 test, <a href="https://javicacheiro.com/blog/does-the-agent-harness-matter/">Does the agent harness matter?</a>, is the necessary counterpoint. He ran five open models and eight harnesses on Terminal-Bench 2.0 and found gaps of 15 to 30 points between the best and worst harness for three models. He attributed much of the gap to output limits, time limits, and small server incompatibilities. That is a different failure from expired reminders. A frontier model can shrug off a missing pep talk. A smaller or open model still falls over when the harness truncates its output, kills the run too early, or mishandles the server. Deleting model help is not the same as neglecting the harness. The harness still has to work.</p>
+
+    <h2>A model-upgrade ablation routine</h2>
+
+    <p>The practical response is an ablation, run every time the model changes. Treat the harness the way you would treat a pile of feature flags after a platform upgrade.</p>
+
+    <ol>
+      <li><strong>Freeze the evals.</strong> Use the same task-specific set post #15 asked you to build. If you change the tests while you change the harness, you will not know what moved.</li>
+      <li><strong>Remove one piece at a time.</strong> A reminder. A mandatory subagent. A per-call reviewer. A fixed workflow step. One deletion per run, so the result is attributable.</li>
+      <li><strong>Measure cost alongside accuracy.</strong> A deletion that holds accuracy and cuts tokens is a win even if the accuracy number is merely unchanged. The 2.6x result is a cost result.</li>
+      <li><strong>Keep the hard boundaries out of the ablation.</strong> Permissions, approvals, sandboxes, and final acceptance checks are not candidates for "let's see if the model still needs them." The model is the thing they constrain.</li>
+      <li><strong>Rerun on the models you actually ship.</strong> Cacheiro's spread is a warning against ablating on a frontier model and then deploying the thinned harness on a smaller one.</li>
+    </ol>
+
+    <p>This is slower than adding another paragraph to the system prompt. It is also the only way to find out which paragraphs have expired. Adding is how harnesses grow. Deleting, with the evals held still, is how they stay honest.</p>
+
+    <div class="callout">
+      <div class="k">The takeaway</div>
+      <p>Every harness patch records an assumption about what the model could not do. Many of those assumptions expire within a generation or two. Sort the harness into model help and hard boundaries, delete the expired help with a one-at-a-time ablation, and keep the boundaries the model should never be trusted to enforce on itself. The next question is what happens when the agent starts rewriting that harness on its own.</p>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>

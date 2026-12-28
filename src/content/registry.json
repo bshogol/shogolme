@@ -159,6 +159,33 @@
       "file": "15-evaluation-safety-future"
     },
     {
+      "series": "tokens-to-agents",
+      "part": 16,
+      "date": "2026-12-28",
+      "category": "Harness",
+      "title": "The Harness Has an Expiration Date",
+      "dek": "Every harness patch records a model failure. Many of those failures expire within a generation or two.",
+      "file": "16-the-harness-has-an-expiration-date"
+    },
+    {
+      "series": "tokens-to-agents",
+      "part": 17,
+      "date": "2026-12-28",
+      "category": "Evaluation",
+      "title": "Who Grades the Agent That Rewrites Its Own Harness?",
+      "dek": "When an agent can change how it works without changing its weights, the tests that judge those edits have to stay out of its reach.",
+      "file": "17-who-grades-a-self-rewriting-harness"
+    },
+    {
+      "series": "tokens-to-agents",
+      "part": 18,
+      "date": "2026-12-28",
+      "category": "Safety",
+      "title": "Rent the Loop, Own the Boundaries",
+      "dek": "The agent loop is now something you can buy. What a team still has to own is the authority around that loop.",
+      "file": "18-rent-the-loop-own-the-boundaries"
+    },
+    {
       "series": "advanced-go-patterns",
       "part": 1,
       "date": "2026-01-14",

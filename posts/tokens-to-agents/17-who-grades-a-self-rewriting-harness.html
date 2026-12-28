@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Who Grades the Agent That Rewrites Its Own Harness? — Shogol</title>
+<meta name="description" content="When an agent can change how it works without changing its weights, the tests that judge those edits have to stay out of its reach." />
+</head>
+<body>
+
+<article class="article">
+  <div class="post-meta"><span class="date">DEC 28, 2026</span><span><b>PART 17 / 18</b></span><span>9 MIN READ</span><span>EVALUATION</span></div>
+  <h1 class="post-title">Who Grades the Agent That Rewrites Its Own Harness?</h1>
+  <p class="post-dek">When an agent can change how it works without changing its weights, the tests that judge those edits have to stay out of its reach.</p>
+
+  <div class="prose">
+    <p>A developer keeps a notebook. After a hard bug, a sentence goes in: "the staging config lies about the timeout." The next time the same class of bug appears, the notebook saves an hour. That works until a wrong lesson gets copied forward and nobody remembers the original session it came from. The notebook has become a source of truth, and the session that would have corrected it is gone.</p>
+
+    <p>That is the situation agents are now in. They can change how they work without any change to their weights, by distilling past sessions into memory or rewriting the harness around them. The harness, which post #10 treated as code a person wrote, becomes a learned artifact. The hard part is keeping the tests and records that judge those changes out of the agent's reach.</p>
+
+    <h2>Three levels of weight-free adaptation</h2>
+
+    <p>None of this requires a new training run. The weights stay frozen. What changes is the material around the model: notes, prompts, tools, workflows. There are three levels, and they are not the same risk.</p>
+
+    <p><strong>1. Saving distilled memory.</strong> Post #14 described long-term memory as retrieval applied to the agent's own past. The late-2026 version is more specific. Databricks, in <a href="https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents">MemCurrent: Designing Persistent Memory for Production Agents</a> on October 20, keeps an append-only log of raw sessions separate from editable, distilled memory files, consolidated by an offline "dreaming" pipeline. On Databricks' internal benchmark, the pass rate rose from 22.3% with no memory to 68.4%. That is a large jump, and it is a jump in remembered procedure, not in the model. The agent is reading a notebook it, or a pipeline around it, wrote.</p>
+
+    <p><strong>2. Editing the current task's harness.</strong> Google Cloud AI Research and collaborators, in <a href="https://arxiv.org/abs/2610.14224">Harness²: Recursive Agent Harnessing for an Open World</a> (arXiv:2610.14224) on October 9, refine a task's harness without ground-truth verifiers and carry lessons into future tasks. They report gains of up to 11.5 points on WorkBuddy-Bench from a single step. The harness is now something the system revises in place. A single step is enough to move a benchmark by double digits. That is useful, and it is also how a wrong lesson gets copied forward quickly.</p>
+
+    <p><strong>3. Changing the process that edits harnesses.</strong> This is the meta level: not "remember the timeout," and not "rewrite this task's prompt," but "change the rules by which prompts and memories get rewritten." Harrison Chase, writing on X on October 15, named <a href="https://x.com/hwchase17/status/2110813795245249018">dreaming, async subagents, heartbeats, and scheduled reminders</a> as the interesting work where harnesses meet infrastructure. On November 23 he argued that <a href="https://x.com/hwchase17/status/2124654748104302930">self-improving agents also need observability, evals, and governance</a>. The first post is about the machinery. The second is about who is allowed to watch it.</p>
+
+    <p>Each level is a real capability. Each level also moves the notebook further from the session that produced it. Distilled memory is already a summary. A rewritten harness is a summary that now controls the next run. A rewritten rewrite-process is a summary of how summaries get made. The further you go, the less anyone can reconstruct why the current behavior exists.</p>
+
+    <h2>The overfitting trap</h2>
+
+    <p>Improving on the tasks you practiced is easy to mistake for learning. The December 24 paper <a href="https://arxiv.org/abs/2612.41450">RSIBench</a> (arXiv:2612.41450) had agents revise their own harness with fixed model weights. Claude Opus 5 gained 8.33 percentage points on held-out tasks. GPT-5.5 gained only 0.55 percentage points overall and lost 8.33 percentage points on held-out Science tasks despite improving on that domain's training tasks.</p>
+
+    <p>Read those two results together. One model used harness edits to do better on tasks it had not trained the edits on. The other got better at the training tasks and worse at the held-out ones. The training-task improvement is the notebook entry that feels true because it was written against the last session. The held-out drop is the next session, where the copied lesson does not apply. If you only look at the training tasks, both models look like they learned. Only the held-out set tells you which one did.</p>
+
+    <p>This is the same eval discipline post #15 asked for, pointed at a moving target. When the harness was a file a person edited, you could at least ask the person what changed. When the agent edits the harness, the change log has to be something the agent cannot quietly rewrite, and the grade has to come from tasks the edit was not fitted to.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 488" role="img" aria-label="Self-improvement results: MemCurrent pass rate rising from 22.3 percent to 68.4 percent, Harness squared gaining 11.5 points, Claude Opus 5 gaining 8.33 points on held-out tasks, and GPT-5.5 gaining 0.55 overall while losing 8.33 on held-out Science">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">Self-improvement, held up to the numbers that were actually reported</text>
+
+        <text class="dgm-label" x="28" y="58" font-size="11" letter-spacing="1">MEMCURRENT · PASS RATE</text>
+        <text class="dgm-muted" x="28" y="86" font-size="12">no memory</text>
+        <rect class="dgm-box" x="130" y="72" width="134" height="22" rx="4"/>
+        <text class="dgm-ink" x="274" y="88" font-size="12" font-weight="600">22.3%</text>
+        <text class="dgm-muted" x="28" y="118" font-size="12">with memory</text>
+        <rect class="dgm-box-accent" x="130" y="104" width="410" height="22" rx="4"/>
+        <text class="dgm-ink" x="550" y="120" font-size="12" font-weight="600">68.4%</text>
+
+        <text class="dgm-label" x="28" y="162" font-size="11" letter-spacing="1">HARNESS² · SINGLE STEP</text>
+        <text class="dgm-muted" x="28" y="190" font-size="12">WorkBuddy-Bench</text>
+        <rect class="dgm-box-accent" x="160" y="176" width="138" height="22" rx="4"/>
+        <text class="dgm-ink" x="308" y="192" font-size="12" font-weight="600">+11.5 pts</text>
+
+        <text class="dgm-label" x="28" y="234" font-size="11" letter-spacing="1">RSIBENCH · HELD-OUT AND OVERALL</text>
+
+        <text class="dgm-muted" x="28" y="266" font-size="12">Opus 5 held-out</text>
+        <rect class="dgm-box-accent" x="168" y="252" width="120" height="22" rx="4"/>
+        <text class="dgm-ink" x="298" y="268" font-size="12" font-weight="600">+8.33 pp</text>
+
+        <text class="dgm-muted" x="28" y="302" font-size="12">GPT-5.5 overall</text>
+        <rect class="dgm-box" x="168" y="288" width="16" height="22" rx="4"/>
+        <text class="dgm-ink" x="194" y="304" font-size="12" font-weight="600">+0.55 pp</text>
+
+        <text class="dgm-muted" x="28" y="338" font-size="12">GPT-5.5 Science held-out</text>
+        <rect class="dgm-box" x="168" y="324" width="120" height="22" rx="4"/>
+        <text class="dgm-ink" x="298" y="340" font-size="12" font-weight="600">−8.33 pp</text>
+        <text class="dgm-muted" x="168" y="366" font-size="12">improved on that domain's training tasks</text>
+
+        <text class="dgm-muted" x="360" y="418" text-anchor="middle" font-size="12">a gain on the tasks the edit was fitted to is not yet a gain</text>
+        <text class="dgm-muted" x="360" y="440" text-anchor="middle" font-size="12">MemCurrent and Harness² report large lifts; RSIBench shows why held-out still decides</text>
+        <text class="dgm-muted" x="360" y="466" text-anchor="middle" font-size="12">bars use each result's own unit; they are not a single shared scale</text>
+      </svg>
+      <figcaption>MemCurrent's memory lift and Harness²'s single-step gain are real reported results. RSIBench is the check: GPT-5.5 improved on Science training tasks and lost 8.33 points on held-out Science.</figcaption>
+    </figure>
+
+    <h2>Keep the grader outside the write boundary</h2>
+
+    <p>The architectural rule is the same one good labs already use for ordinary code, applied to a system that can edit its own procedures.</p>
+
+    <p>Anthropic's November 16 note, <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/">How the Claude Code team thinks about verification</a>, reports that Claude writes and reviews about 90% of that team's code. One of its core rules is that changes cannot modify the checks that judge them. That rule is doing a lot of work. If the author of a change can also edit the test, the test is no longer a test. It is a second draft of the change.</p>
+
+    <p>MemCurrent's separation is the memory version of the same rule. Raw sessions stay in an append-only log. Distilled memory files can be edited. The log is the record of what actually happened. The distilled file is a working summary. If a wrong lesson gets copied forward, the original session is still there to contradict it. Collapse the two, and the notebook becomes the only remaining account of itself.</p>
+
+    <p>Chase's November point is the operations version. Self-improving agents need observability, evals, and governance. Observability is how you see the edit. Evals are how you grade it. Governance is how you decide whether it is allowed to ship. None of those can live inside the agent's write zone, or the agent can improve its score by improving the scorekeeper.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 720 520" role="img" aria-label="Three zones of a self-rewriting harness: append-only raw logs, editable memory and harness inside the agent write zone, and immutable external evals and permissions, with a promotion gate that requires held-out validation">
+        <text class="dgm-title" x="360" y="28" text-anchor="middle" font-size="15">Three zones, one promotion gate</text>
+
+        <g class="pop">
+          <rect class="dgm-box" x="36" y="52" width="648" height="100" rx="12"/>
+          <text class="dgm-label" x="56" y="78" font-size="11" letter-spacing="1">ZONE 1 · READ-ONLY AUDIT</text>
+          <text class="dgm-ink" x="56" y="104" font-size="15" font-weight="700">Append-only raw logs</text>
+          <text class="dgm-muted" x="56" y="128" font-size="12">raw sessions stay as written; the agent can read them and cannot edit them</text>
+        </g>
+
+        <path class="dgm-flow draw" pathLength="1" d="M360 152 V176"/>
+
+        <g class="pop d2">
+          <rect class="dgm-box-accent" x="36" y="176" width="648" height="112" rx="12"/>
+          <text class="dgm-label" x="56" y="202" font-size="11" letter-spacing="1">ZONE 2 · AGENT WRITE ZONE</text>
+          <text class="dgm-ink" x="56" y="228" font-size="15" font-weight="700">Editable memory and harness</text>
+          <text class="dgm-muted" x="56" y="252" font-size="12">distilled notes, task prompts, tool recipes, workflow edits</text>
+          <text class="dgm-muted" x="56" y="272" font-size="12">this is where weight-free adaptation actually happens</text>
+        </g>
+
+        <path class="dgm-flow draw d2" pathLength="1" d="M360 288 V312"/>
+        <g class="pop d3">
+          <rect class="dgm-box" x="230" y="312" width="260" height="40" rx="8"/>
+          <text class="dgm-ink" x="360" y="337" text-anchor="middle" font-size="13" font-weight="600">promotion gate · held-out evals</text>
+        </g>
+        <path class="dgm-flow draw d3" pathLength="1" d="M360 352 V376"/>
+
+        <g class="pop d4">
+          <rect class="dgm-box" x="36" y="376" width="648" height="100" rx="12"/>
+          <text class="dgm-label" x="56" y="402" font-size="11" letter-spacing="1">ZONE 3 · AGENT CANNOT EDIT</text>
+          <text class="dgm-ink" x="56" y="428" font-size="15" font-weight="700">Immutable external evals and permissions</text>
+          <text class="dgm-muted" x="56" y="452" font-size="12">the checks that judge a change, and the limits on what the agent may touch</text>
+        </g>
+
+        <text class="dgm-muted" x="360" y="500" text-anchor="middle" font-size="12">a harness edit ships only after zone 3 grades it; zone 3 is never in zone 2</text>
+      </svg>
+      <figcaption>Raw logs stay append-only. Memory and harness edits stay inside the write zone. Evals and permissions stay outside it. Promotion requires held-out validation.</figcaption>
+    </figure>
+
+    <p>Put as operating rules:</p>
+    <ul>
+      <li><strong>Keep raw logs append-only.</strong> Distill from them. Do not let the distillation overwrite them.</li>
+      <li><strong>Keep evals and permissions strictly outside the agent's write boundary.</strong> The agent may propose a harness edit. It may not edit the test that grades the edit, or the permission that limits the next run.</li>
+      <li><strong>Require held-out validation before promoting any harness edit.</strong> A gain on the tasks the edit was fitted to is a training result. RSIBench is the reminder that the held-out number can move the other way.</li>
+    </ul>
+
+    <p>Weight-free adaptation is how agents get better without a new model. It is also how a wrong lesson becomes infrastructure. The notebook is useful. The original session is what keeps the notebook honest. The grader is what decides whether the new page is allowed to stay.</p>
+
+    <div class="callout">
+      <div class="k">The takeaway</div>
+      <p>Agents can now adapt without changing their weights: distilled memory, a rewritten task harness, and eventually the process that rewrites harnesses. That makes the harness a learned artifact. Keep raw logs append-only, keep evals and permissions outside the agent's write boundary, and require held-out validation before any harness edit ships. The remaining question is who owns those boundaries once the loop itself is something you can rent.</p>
+    </div>
+  </div>
+</article>
+
+</body>
+</html>
